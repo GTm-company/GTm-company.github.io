@@ -7,7 +7,7 @@ window.SITE_LINKS = {
 
     // Ссылки для раздела Gold_Naget (/Gall)
     youtube: "https://www.youtube.com/@Gold_naget",
-    twitch: "https://gtm-company.github.io/no-link/",      // Вставь ссылку на Twitch, когда понадобится
+    twitch: "https://twitch.tv/Gold_naget",                // Вставь ссылку на Twitch, когда понадобится
     telegram: "https://gtm-company.github.io/no-link/",    // Вставь ссылку на Telegram, когда включишь
     tgBot: "tg://resolve?domain=RoninOfKing_bot",
     soon: "https://gtm-company.github.io/no-link/",        // Ссылка для кнопки "СКОРО"
