@@ -4,7 +4,9 @@ window.SITE_LINKS = {
     gall: "https://gtm-company.github.io/Gall",
     coall: "https://gtm-company.github.io/Coall",
     coall_net: "https://gtm-company.github.io/Coall/net",
+    projects: "https://gtm-company.github.io/test",
 
+    
     // Ссылки для раздела Gold_Naget (/Gall)
     youtube: "https://www.youtube.com/@Gold_naget",
     twitch: "https://twitch.tv/Gold_naget",                // Вставь ссылку на Twitch, когда понадобится
