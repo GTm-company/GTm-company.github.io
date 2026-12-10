@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GTm | CryptoCoder </title>
+  <style>
+    :root {
+      --bg-base: #06080d;
+      --bg-surface: #0d111a;
+      --bg-surface-2: #141a27;
+      --bg-input: #090c13;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-indigo: #6366f1;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(6, 182, 212, 0.10), transparent 35%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Навигация в стиле GTm Company */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6, 8, 13, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand span {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+    }
+
+    /* Основной контент */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      max-width: 640px;
+    }
+
+    /* Карточка инструмента */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .meta-counter {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Поля ввода и селект */
+    select, input[type="text"], textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    select {
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+
+    select optgroup {
+      background: var(--bg-surface);
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    select option {
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    textarea, input[type="text"] {
+      font-family: var(--font-mono);
+      padding: 12px 14px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input[type="text"] {
+      color: #fbbf24;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    textarea[readonly] {
+      background: #070a10;
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.22);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface-2);
+      border-color: var(--border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-ghost:hover {
+      background: #1e2638;
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+      font-size: 0.95rem;
+      padding: 13px 20px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.42);
+    }
+
+    .btn-swap {
+      background: var(--bg-surface-2);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--accent-amber);
+      padding: 13px 16px;
+    }
+
+    .btn-swap:hover {
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .btn-clear {
+      background: var(--bg-surface-2);
+      border-color: var(--border);
+      color: var(--text-secondary);
+      padding: 13px 16px;
+    }
+
+    .btn-clear:hover {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    .btn-copy {
+      width: 100%;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      padding: 13px 20px;
+      font-size: 0.95rem;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent-green);
+      color: #042f2e;
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.32);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid currentColor;
+      opacity: 0.85;
+    }
+
+    /* Плавающее уведомление (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #34d399; }
+    .toast.info    { border-color: rgba(59, 130, 246, 0.5); color: #93c5fd; }
+    .toast.error   { border-color: rgba(239, 68, 68, 0.5);  color: #fca5a5; }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 560px) {
+      .panel {
+        padding: 16px;
+      }
+      .actions-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .btn-primary {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <div>GTm 
+        <span> | CryptoCoder</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Конвертер кодировок и крипто-хешей</h1>
+      <p>Преобразование текста в Base4–Base85, URL, XOR-шифрование с ключом и хеширование (MD5, SHA, BLAKE2 + HMAC).</p>
+    </section>
+
+    <div class="panel">
+      <!-- 1. Выбор алгоритма -->
+      <div class="field-group">
+        <div class="field-header">
+          <label class="field-label" for="methodSelect">
+            <span class="step-num">1</span> Формат или алгоритм
+          </label>
+        </div>
+        <select id="methodSelect">
+          <optgroup label="Умный режим">
+            <option value="auto">Автоопределение (Декодировать)</option>
+          </optgroup>
+          <optgroup label="Кодирование (без ключа)">
+            <option value="base4_enc">Base4 (Кодировать)</option>
+            <option value="base4_dec">Base4 (Декодировать)</option>
+            <option value="base8_enc">Base8 / Octal (Кодировать)</option>
+            <option value="base8_dec">Base8 / Octal (Декодировать)</option>
+            <option value="base16_enc">Base16 / Hex (Кодировать)</option>
+            <option value="base16_dec">Base16 / Hex (Декодировать)</option>
+            <option value="base32_enc">Base32 (Кодировать)</option>
+            <option value="base32_dec">Base32 (Декодировать)</option>
+            <option value="base64_enc" selected>Base64 (Кодировать)</option>
+            <option value="base64_dec">Base64 (Декодировать)</option>
+            <option value="base85_enc">Base85 (Кодировать)</option>
+            <option value="base85_dec">Base85 (Декодировать)</option>
+            <option value="url_enc">URL Encode (Кодировать)</option>
+            <option value="url_dec">URL Decode (Декодировать)</option>
+          </optgroup>
+          <optgroup label="Шифрование с ключом">
+            <option value="xor_enc">XOR + Base64 (Зашифровать с ключом)</option>
+            <option value="xor_dec">XOR + Base64 (Расшифровать с ключом)</option>
+          </optgroup>
+          <optgroup label="Хеширование (поддерживает ключ через HMAC)">
+            <option value="MD5">MD5</option>
+            <option value="SHA-1">SHA-1</option>
+            <option value="SHA-224">SHA-224</option>
+            <option value="SHA-256">SHA-256</option>
+            <option value="SHA-384">SHA-384</option>
+            <option value="SHA-512">SHA-512</option>
+            <option value="BLAKE2b">BLAKE2b</option>
+            <option value="BLAKE2s">BLAKE2s</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- 2. Исходный текст -->
+      <div class="field-group">
+        <div class="field-header">
+          <label class="field-label" for="inputText">
+            <span class="step-num">2</span> Исходный текст
+          </label>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="meta-counter" id="inputCounter">0 симв. | 0 Б</span>
+            <button type="button" class="btn btn-ghost" id="pasteBtn">Вставить из буфера</button>
+          </div>
+        </div>
+        <textarea id="inputText" placeholder="Введите или вставьте текст для преобразования..."></textarea>
+      </div>
+
+      <!-- 3. Ключ -->
+      <div class="field-group">
+        <div class="field-header">
+          <label class="field-label" for="keyInput">
+            <span class="step-num">3</span> Секретный ключ (для XOR или HMAC-хешей)
+          </label>
+          <span class="meta-counter">Необязательно для Base/обычных хешей</span>
+        </div>
+        <input type="text" id="keyInput" placeholder="Введите ключ (например: my_secret_key)..." />
+      </div>
+
+      <!-- Кнопки действий -->
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="convertBtn">Преобразовать</button>
+        <button type="button" class="btn btn-swap" id="swapBtn" title="Поменять поля местами">⇅ Поменять</button>
+        <button type="button" class="btn btn-clear" id="clearBtn">Очистить</button>
+      </div>
+
+      <!-- 4. Результат -->
+      <div class="field-group">
+        <div class="field-header">
+          <label class="field-label" for="outputText">
+            <span class="step-num">4</span> Результат
+          </label>
+          <span class="meta-counter" id="outputCounter">0 симв.</span>
+        </div>
+        <textarea id="outputText" readonly placeholder="Здесь появится готовый результат..."></textarea>
+      </div>
+
+      <!-- Кнопка копирования -->
+      <button type="button" class="btn btn-copy" id="copyBtn">
+        Скопировать результат <span class="kbd">Y</span>
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    GTm | CryptoCoder шифрует ваш текст
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // --- УТИЛИТЫ UTF-8 И БАЙТОВ ---
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder("utf-8", { fatal: false });
+    const strictDecoder = new TextDecoder("utf-8", { fatal: true });
+
+    function strToBytes(str) {
+      return encoder.encode(str);
+    }
+
+    function bytesToStr(bytes, strict = false) {
+      return strict ? strictDecoder.decode(bytes) : decoder.decode(bytes);
+    }
+
+    function bytesToHex(bytes) {
+      return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // --- BASE4 ---
+    function toBase4(bytes) {
+      let out = "";
+      for (let i = 0; i < bytes.length; i++) {
+        const b = bytes[i];
+        out += ((b >> 6) & 3) + "" + ((b >> 4) & 3) + "" + ((b >> 2) & 3) + "" + (b & 3);
+      }
+      return out;
+    }
+
+    function fromBase4(str, strict = false) {
+      const clean = str.trim();
+      if (clean.length % 4 !== 0 || /[^0-3]/.test(clean)) {
+        throw new Error("Неверный формат Base4 (нужны только 0-3, длина кратна 4)");
+      }
+      const out = new Uint8Array(clean.length / 4);
+      for (let i = 0, j = 0; i < clean.length; i += 4, j++) {
+        out[j] =
+          (parseInt(clean[i], 10) << 6) |
+          (parseInt(clean[i + 1], 10) << 4) |
+          (parseInt(clean[i + 2], 10) << 2) |
+          parseInt(clean[i + 3], 10);
+      }
+      return bytesToStr(out, strict);
+    }
+
+    // --- BASE8 / OCTAL ---
+    function toBase8(bytes) {
+      return Array.from(bytes, b => b.toString(8).padStart(3, "0")).join(" ");
+    }
+
+    function fromBase8(str, strict = false) {
+      const parts = str.trim().split(/\s+/);
+      if (!parts[0]) return "";
+      const out = new Uint8Array(parts.length);
+      for (let i = 0; i < parts.length; i++) {
+        if (!/^[0-7]+$/.test(parts[i])) {
+          throw new Error("Неверный восьмеричный формат Base8");
+        }
+        const val = parseInt(parts[i], 8);
+        if (val > 255) throw new Error("Значение байта в Base8 превышает 377");
+        out[i] = val;
+      }
+      return bytesToStr(out, strict);
+    }
+
+    // --- BASE16 / HEX ---
+    function toBase16(bytes) {
+      return Array.from(bytes, b => b.toString(16).padStart(2, "0").toUpperCase()).join("");
+    }
+
+    function fromBase16(str, strict = false) {
+      const clean = str.trim();
+      if (clean.length % 2 !== 0 || /[^0-9a-fA-F]/.test(clean)) {
+        throw new Error("Неверный формат Base16 / Hex");
+      }
+      const out = new Uint8Array(clean.length / 2);
+      for (let i = 0; i < clean.length; i += 2) {
+        out[i / 2] = parseInt(clean.slice(i, i + 2), 16);
+      }
+      return bytesToStr(out, strict);
+    }
+
+    // --- BASE32 (RFC 4648) ---
+    const B32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    function toBase32(bytes) {
+      let bits = 0, value = 0, output = "";
+      for (let i = 0; i < bytes.length; i++) {
+        value = (value << 8) | bytes[i];
+        bits += 8;
+        while (bits >= 5) {
+          output += B32_ALPHABET[(value >>> (bits - 5)) & 31];
+          bits -= 5;
+        }
+      }
+      if (bits > 0) {
+        output += B32_ALPHABET[(value << (5 - bits)) & 31];
+      }
+      while (output.length % 8 !== 0) {
+        output += "=";
+      }
+      return output;
+    }
+
+    function fromBase32(str, strict = false) {
+      const clean = str.trim().toUpperCase().replace(/=+$/, "");
+      if (/[^A-Z2-7]/.test(clean)) {
+        throw new Error("Неверный формат Base32");
+      }
+      let bits = 0, value = 0;
+      const out = [];
+      for (let i = 0; i < clean.length; i++) {
+        value = (value << 5) | B32_ALPHABET.indexOf(clean[i]);
+        bits += 5;
+        if (bits >= 8) {
+          out.push((value >>> (bits - 8)) & 255);
+          bits -= 8;
+        }
+      }
+      return bytesToStr(new Uint8Array(out), strict);
+    }
+
+    // --- BASE64 (UTF-8 SAFE) ---
+    function toBase64(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function fromBase64(str, strict = false) {
+      const clean = str.trim();
+      const bin = atob(clean);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        out[i] = bin.charCodeAt(i);
+      }
+      return bytesToStr(out, strict);
+    }
+
+    // --- BASE85 (RFC 1924 / Python b85encode compatible) ---
+    const B85_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~";
+    function toBase85(bytes) {
+      const pad = (4 - (bytes.length % 4)) % 4;
+      const padded = new Uint8Array(bytes.length + pad);
+      padded.set(bytes);
+      let out = "";
+      for (let i = 0; i < padded.length; i += 4) {
+        let num = ((padded[i] << 24) >>> 0) + (padded[i + 1] << 16) + (padded[i + 2] << 8) + padded[i + 3];
+        const chars = new Array(5);
+        for (let j = 4; j >= 0; j--) {
+          chars[j] = B85_ALPHABET[num % 85];
+          num = Math.floor(num / 85);
+        }
+        out += chars.join("");
+      }
+      return pad ? out.slice(0, out.length - pad) : out;
+    }
+
+    function fromBase85(str, strict = false) {
+      const clean = str.trim();
+      if (!clean) return "";
+      const pad = (5 - (clean.length % 5)) % 5;
+      const padded = clean + "~".repeat(pad);
+      const out = [];
+      for (let i = 0; i < padded.length; i += 5) {
+        let num = 0;
+        for (let j = 0; j < 5; j++) {
+          const idx = B85_ALPHABET.indexOf(padded[i + j]);
+          if (idx === -1) throw new Error("Неверный символ для Base85");
+          num = num * 85 + idx;
+        }
+        if (num > 0xffffffff) throw new Error("Переполнение блока Base85");
+        out.push((num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255);
+      }
+      const trimmed = pad ? new Uint8Array(out.slice(0, out.length - pad)) : new Uint8Array(out);
+      return bytesToStr(trimmed, strict);
+    }
+
+    // --- XOR + BASE64 ---
+    function xorBytes(dataBytes, keyBytes) {
+      if (!keyBytes || keyBytes.length === 0) {
+        throw new Error("Для XOR-шифрования обязательно введите ключ!");
+      }
+      const res = new Uint8Array(dataBytes.length);
+      for (let i = 0; i < dataBytes.length; i++) {
+        res[i] = dataBytes[i] ^ keyBytes[i % keyBytes.length];
+      }
+      return res;
+    }
+
+    // --- КРИПТОГРАФИЧЕСКИЕ ХЕШИ (ЧИСТЫЙ JS) ---
+
+    // 1. MD5 (RFC 1321)
+    function md5Bytes(msg) {
+      const s = [
+        7,12,17,22, 7,12,17,22, 7,12,17,22, 7,12,17,22,
+        5, 9,14,20, 5, 9,14,20, 5, 9,14,20, 5, 9,14,20,
+        4,11,16,23, 4,11,16,23, 4,11,16,23, 4,11,16,23,
+        6,10,15,21, 6,10,15,21, 6,10,15,21, 6,10,15,21
+      ];
+      const K = new Uint32Array(64);
+      for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296);
+
+      const origLenBits = msg.length * 8;
+      const padLen = ((56 - ((msg.length + 1) % 64)) + 64) % 64;
+      const total = new Uint8Array(msg.length + 1 + padLen + 8);
+      total.set(msg);
+      total[msg.length] = 0x80;
+      const dv = new DataView(total.buffer);
+      dv.setUint32(total.length - 8, origLenBits >>> 0, true);
+      dv.setUint32(total.length - 4, Math.floor(origLenBits / 4294967296), true);
+
+      let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+      const M = new Uint32Array(16);
+
+      for (let offset = 0; offset < total.length; offset += 64) {
+        for (let i = 0; i < 16; i++) M[i] = dv.getUint32(offset + i * 4, true);
+        let A = a0, B = b0, C = c0, D = d0;
+        for (let i = 0; i < 64; i++) {
+          let F, g;
+          if (i < 16) { F = (B & C) | (~B & D); g = i; }
+          else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+          else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+          else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+          const sum = (A + F + K[i] + M[g]) >>> 0;
+          A = D; D = C; C = B;
+          B = (B + ((sum << s[i]) | (sum >>> (32 - s[i])))) >>> 0;
+        }
+        a0 = (a0 + A) >>> 0;
+        b0 = (b0 + B) >>> 0;
+        c0 = (c0 + C) >>> 0;
+        d0 = (d0 + D) >>> 0;
+      }
+      const out = new Uint8Array(16);
+      const outDv = new DataView(out.buffer);
+      outDv.setUint32(0, a0, true);
+      outDv.setUint32(4, b0, true);
+      outDv.setUint32(8, c0, true);
+      outDv.setUint32(12, d0, true);
+      return out;
+    }
+
+    // 2. SHA-224 (FIPS 180-4)
+    function sha224Bytes(msg) {
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const H = [0xc1059ed8,0x367cd507,0x3070dd17,0xf70e5939,0xffc00b31,0x68581511,0x64f98fa7,0xbefa4fa4];
+      const bitLen = msg.length * 8;
+      const padLen = ((56 - ((msg.length + 1) % 64)) + 64) % 64;
+      const total = new Uint8Array(msg.length + 1 + padLen + 8);
+      total.set(msg);
+      total[msg.length] = 0x80;
+      const dv = new DataView(total.buffer);
+      dv.setUint32(total.length - 8, Math.floor(bitLen / 4294967296), false);
+      dv.setUint32(total.length - 4, bitLen >>> 0, false);
+
+      const W = new Uint32Array(64);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+      for (let off = 0; off < total.length; off += 64) {
+        for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+          const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+          W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0;
+          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+        H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+      }
+      const out = new Uint8Array(28);
+      const outDv = new DataView(out.buffer);
+      for (let i = 0; i < 7; i++) outDv.setUint32(i * 4, H[i], false);
+      return out;
+    }
+
+    // 3. BLAKE2s (RFC 7693)
+    function blake2sBytes(msg) {
+      const IV = new Uint32Array([
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+      ]);
+      const SIGMA = [
+        [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+        [14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3],
+        [11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4],
+        [7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8],
+        [9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13],
+        [2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9],
+        [12,5,1,15,14,13,4,10,0,7,6,3,9,2,8,11],
+        [13,11,7,14,12,1,3,9,5,0,15,4,8,6,2,10],
+        [6,15,14,9,11,3,0,8,12,2,13,7,1,4,10,5],
+        [10,2,8,4,7,6,1,5,15,11,9,14,3,12,13,0]
+      ];
+      const h = new Uint32Array(IV);
+      h[0] ^= 0x01010020; // outlen=32, fanout=1, depth=1
+
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+      const v = new Uint32Array(16);
+      const m = new Uint32Array(16);
+
+      function compress(block, tLow, tHigh, last) {
+        for (let i = 0; i < 8; i++) { v[i] = h[i]; v[i + 8] = IV[i]; }
+        v[12] ^= tLow;
+        v[13] ^= tHigh;
+        if (last) v[14] = ~v[14];
+        const dv = new DataView(block.buffer, block.byteOffset, 64);
+        for (let i = 0; i < 16; i++) m[i] = dv.getUint32(i * 4, true);
+
+        const G = (a, b, c, d, x, y) => {
+          v[a] = (v[a] + v[b] + x) >>> 0; v[d] = rotr(v[d] ^ v[a], 16);
+          v[c] = (v[c] + v[d]) >>> 0;     v[b] = rotr(v[b] ^ v[c], 12);
+          v[a] = (v[a] + v[b] + y) >>> 0; v[d] = rotr(v[d] ^ v[a], 8);
+          v[c] = (v[c] + v[d]) >>> 0;     v[b] = rotr(v[b] ^ v[c], 7);
+        };
+        for (let r = 0; r < 10; r++) {
+          const s = SIGMA[r];
+          G(0,4,8,12, m[s[0]], m[s[1]]);
+          G(1,5,9,13, m[s[2]], m[s[3]]);
+          G(2,6,10,14, m[s[4]], m[s[5]]);
+          G(3,7,11,15, m[s[6]], m[s[7]]);
+          G(0,5,10,15, m[s[8]], m[s[9]]);
+          G(1,6,11,12, m[s[10]], m[s[11]]);
+          G(2,7,8,13, m[s[12]], m[s[13]]);
+          G(3,4,9,14, m[s[14]], m[s[15]]);
+        }
+        for (let i = 0; i < 8; i++) h[i] ^= v[i] ^ v[i + 8];
+      }
+
+      const len = msg.length;
+      const numBlocks = Math.max(1, Math.ceil(len / 64));
+      for (let b = 0; b < numBlocks; b++) {
+        const start = b * 64;
+        const end = Math.min(start + 64, len);
+        const block = new Uint8Array(64);
+        if (end > start) block.set(msg.subarray(start, end));
+        const isLast = b === numBlocks - 1;
+        compress(block, end >>> 0, Math.floor(end / 4294967296), isLast);
+      }
+      const out = new Uint8Array(32);
+      const outDv = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) outDv.setUint32(i * 4, h[i], true);
+      return out;
+    }
+
+    // 4. BLAKE2b (RFC 7693, BigInt 64-bit)
+    function blake2bBytes(msg) {
+      const IV = [
+        0x6a09e667f3bcc908n, 0xbb67ae8584caa73bn, 0x3c6ef372fe94f82bn, 0xa54ff53a5f1d36f1n,
+        0x510e527fade682d1n, 0x9b05688c2b3e6c1fn, 0x1f83d9abfb41bd6bn, 0x5be0cd19137e2179n
+      ];
+      const SIGMA = [
+        [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+        [14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3],
+        [11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4],
+        [7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8],
+        [9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13],
+        [2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9],
+        [12,5,1,15,14,13,4,10,0,7,6,3,9,2,8,11],
+        [13,11,7,14,12,1,3,9,5,0,15,4,8,6,2,10],
+        [6,15,14,9,11,3,0,8,12,2,13,7,1,4,10,5],
+        [10,2,8,4,7,6,1,5,15,11,9,14,3,12,13,0],
+        [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+        [14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3]
+      ];
+      const MASK64 = 0xffffffffffffffffn;
+      const rotr64 = (x, n) => ((x >> n) | (x << (64n - n))) & MASK64;
+      const h = IV.slice();
+      h[0] ^= 0x01010040n; // outlen=64, fanout=1, depth=1
+
+      const v = new Array(16);
+      const m = new Array(16);
+
+      function compress(block, tLow, last) {
+        for (let i = 0; i < 8; i++) { v[i] = h[i]; v[i + 8] = IV[i]; }
+        v[12] ^= tLow;
+        if (last) v[14] = (~v[14]) & MASK64;
+        const dv = new DataView(block.buffer, block.byteOffset, 128);
+        for (let i = 0; i < 16; i++) m[i] = dv.getBigUint64(i * 8, true);
+
+        const G = (a, b, c, d, x, y) => {
+          v[a] = (v[a] + v[b] + x) & MASK64; v[d] = rotr64(v[d] ^ v[a], 32n);
+          v[c] = (v[c] + v[d]) & MASK64;     v[b] = rotr64(v[b] ^ v[c], 24n);
+          v[a] = (v[a] + v[b] + y) & MASK64; v[d] = rotr64(v[d] ^ v[a], 16n);
+          v[c] = (v[c] + v[d]) & MASK64;     v[b] = rotr64(v[b] ^ v[c], 63n);
+        };
+        for (let r = 0; r < 12; r++) {
+          const s = SIGMA[r];
+          G(0,4,8,12, m[s[0]], m[s[1]]);
+          G(1,5,9,13, m[s[2]], m[s[3]]);
+          G(2,6,10,14, m[s[4]], m[s[5]]);
+          G(3,7,11,15, m[s[6]], m[s[7]]);
+          G(0,5,10,15, m[s[8]], m[s[9]]);
+          G(1,6,11,12, m[s[10]], m[s[11]]);
+          G(2,7,8,13, m[s[12]], m[s[13]]);
+          G(3,4,9,14, m[s[14]], m[s[15]]);
+        }
+        for (let i = 0; i < 8; i++) h[i] = (h[i] ^ v[i] ^ v[i + 8]) & MASK64;
+      }
+
+      const len = msg.length;
+      const numBlocks = Math.max(1, Math.ceil(len / 128));
+      for (let b = 0; b < numBlocks; b++) {
+        const start = b * 128;
+        const end = Math.min(start + 128, len);
+        const block = new Uint8Array(128);
+        if (end > start) block.set(msg.subarray(start, end));
+        compress(block, BigInt(end), b === numBlocks - 1);
+      }
+      const out = new Uint8Array(64);
+      const outDv = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) outDv.setBigUint64(i * 8, h[i], true);
+      return out;
+    }
+
+    // Универсальный HMAC (RFC 2104) для совместимости с Python hmac.new()
+    async function computeHashOrHmac(algo, dataBytes, keyBytes) {
+      const hasKey = keyBytes && keyBytes.length > 0;
+
+      // Нативный Web Crypto для SHA-1, SHA-256, SHA-384, SHA-512
+      if (["SHA-1", "SHA-256", "SHA-384", "SHA-512"].includes(algo) && window.crypto && window.crypto.subtle) {
+        if (hasKey) {
+          const cryptoKey = await crypto.subtle.importKey(
+            "raw", keyBytes, { name: "HMAC", hash: { name: algo } }, false, ["sign"]
+          );
+          const sig = await crypto.subtle.sign("HMAC", cryptoKey, dataBytes);
+          return bytesToHex(new Uint8Array(sig));
+        } else {
+          const digest = await crypto.subtle.digest(algo, dataBytes);
+          return bytesToHex(new Uint8Array(digest));
+        }
+      }
+
+      // Чистый JS для MD5, SHA-224, BLAKE2s, BLAKE2b (и их HMAC)
+      const fnMap = {
+        "MD5": { fn: md5Bytes, blockSize: 64 },
+        "SHA-224": { fn: sha224Bytes, blockSize: 64 },
+        "BLAKE2s": { fn: blake2sBytes, blockSize: 64 },
+        "BLAKE2b": { fn: blake2bBytes, blockSize: 128 }
+      };
+      const { fn, blockSize } = fnMap[algo];
+      if (!hasKey) {
+        return bytesToHex(fn(dataBytes));
+      }
+      let k = keyBytes;
+      if (k.length > blockSize) k = fn(k);
+      const kPadded = new Uint8Array(blockSize);
+      kPadded.set(k);
+      const oKeyPad = new Uint8Array(blockSize);
+      const iKeyPad = new Uint8Array(blockSize);
+      for (let i = 0; i < blockSize; i++) {
+        oKeyPad[i] = kPadded[i] ^ 0x5c;
+        iKeyPad[i] = kPadded[i] ^ 0x36;
+      }
+      const inner = new Uint8Array(blockSize + dataBytes.length);
+      inner.set(iKeyPad);
+      inner.set(dataBytes, blockSize);
+      const innerHash = fn(inner);
+
+      const outer = new Uint8Array(blockSize + innerHash.length);
+      outer.set(oKeyPad);
+      outer.set(innerHash, blockSize);
+      return bytesToHex(fn(outer));
+    }
+
+    // --- АВТООПРЕДЕЛЕНИЕ КОДИРОВКИ ---
+    function autoDetectAndDecode(rawText) {
+      const clean = rawText.trim();
+      if (!clean) throw new Error("Пустой текст для автоопределения.");
+
+      // 1. Base8 / Octal
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 1 && parts.every(p => p.length === 3 && /^[0-7]{3}$/.test(p))) {
+        try {
+          return { text: fromBase8(clean, true), format: "Base8 / Octal" };
+        } catch (e) {}
+      }
+
+      // 2. Base4
+      if (clean.length >= 4 && clean.length % 4 === 0 && /^[0-3]+$/.test(clean)) {
+        try {
+          return { text: fromBase4(clean, true), format: "Base4" };
+        } catch (e) {}
+      }
+
+      // 3. Base16 / Hex
+      if (clean.length >= 2 && clean.length % 2 === 0 && /^[0-9a-fA-F]+$/.test(clean)) {
+        try {
+          return { text: fromBase16(clean, true), format: "Base16 / Hex" };
+        } catch (e) {}
+      }
+
+      // 4. URL Encode
+      if (clean.includes("%")) {
+        try {
+          const decoded = decodeURIComponent(clean);
+          if (decoded !== clean) return { text: decoded, format: "URL Encode" };
+        } catch (e) {}
+      }
+
+      // 5. Base32
+      if (clean.length >= 8 && clean.length % 8 === 0 && /^[A-Za-z2-7=]+$/.test(clean)) {
+        try {
+          return { text: fromBase32(clean, true), format: "Base32" };
+        } catch (e) {}
+      }
+
+      // 6. Base64
+      if (clean.length >= 4 && clean.length % 4 === 0 && /^[A-Za-z0-9+/=]+$/.test(clean)) {
+        try {
+          return { text: fromBase64(clean, true), format: "Base64" };
+        } catch (e) {}
+      }
+
+      // 7. Base85
+      try {
+        return { text: fromBase85(clean, true), format: "Base85" };
+      } catch (e) {}
+
+      throw new Error("Не удалось автоматически распознать формат кодировки.");
+    }
+
+    // --- UI ЛОГИКА И СОБЫТИЯ ---
+    const methodSelect = document.getElementById("methodSelect");
+    const inputText = document.getElementById("inputText");
+    const keyInput = document.getElementById("keyInput");
+    const outputText = document.getElementById("outputText");
+    const inputCounter = document.getElementById("inputCounter");
+    const outputCounter = document.getElementById("outputCounter");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg, type = "info") {
+      toastEl.textContent = msg;
+      toastEl.className = `toast ${type} show`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2600);
+    }
+
+    function updateCounters() {
+      const inVal = inputText.value;
+      const inBytes = strToBytes(inVal).length;
+      inputCounter.textContent = `${inVal.length} симв. | ${inBytes} Б`;
+      outputCounter.textContent = `${outputText.value.length} симв.`;
+    }
+
+    inputText.addEventListener("input", updateCounters);
+
+    async function handleConvert() {
+      const raw = inputText.value;
+      if (!raw) {
+        showToast("Введите исходный текст!", "error");
+        inputText.focus();
+        return;
+      }
+
+      const method = methodSelect.value;
+      const key = keyInput.value;
+      const dataBytes = strToBytes(raw);
+      const keyBytes = key ? strToBytes(key) : new Uint8Array(0);
+
+      try {
+        let result = "";
+        let customNotice = null;
+
+        switch (method) {
+          case "auto": {
+            const detected = autoDetectAndDecode(raw);
+            result = detected.text;
+            customNotice = `Распознан формат: ${detected.format}`;
+            break;
+          }
+          case "base4_enc": result = toBase4(dataBytes); break;
+          case "base4_dec": result = fromBase4(raw); break;
+          case "base8_enc": result = toBase8(dataBytes); break;
+          case "base8_dec": result = fromBase8(raw); break;
+          case "base16_enc": result = toBase16(dataBytes); break;
+          case "base16_dec": result = fromBase16(raw); break;
+          case "base32_enc": result = toBase32(dataBytes); break;
+          case "base32_dec": result = fromBase32(raw); break;
+          case "base64_enc": result = toBase64(dataBytes); break;
+          case "base64_dec": result = fromBase64(raw); break;
+          case "base85_enc": result = toBase85(dataBytes); break;
+          case "base85_dec": result = fromBase85(raw); break;
+          case "url_enc": result = encodeURIComponent(raw); break;
+          case "url_dec": result = decodeURIComponent(raw); break;
+          case "xor_enc": {
+            const xored = xorBytes(dataBytes, keyBytes);
+            result = toBase64(xored);
+            break;
+          }
+          case "xor_dec": {
+            if (!key) throw new Error("Для расшифровки введите ключ!");
+            const rawBin = atob(raw.trim());
+            const cipherBytes = new Uint8Array(rawBin.length);
+            for (let i = 0; i < rawBin.length; i++) cipherBytes[i] = rawBin.charCodeAt(i);
+            const plainBytes = xorBytes(cipherBytes, keyBytes);
+            result = bytesToStr(plainBytes, false);
+            break;
+          }
+          default: {
+            // Хеширование (MD5, SHA-*, BLAKE2*)
+            result = await computeHashOrHmac(method, dataBytes, keyBytes);
+            break;
+          }
+        }
+
+        outputText.value = result;
+        updateCounters();
+        if (customNotice) {
+          showToast(customNotice, "info");
+        } else {
+          showToast("Готово!", "success");
+        }
+      } catch (err) {
+        showToast(err.message || "Ошибка преобразования", "error");
+      }
+    }
+
+    async function handleCopy() {
+      const res = outputText.value;
+      if (!res) {
+        showToast("Нечего копировать!", "error");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(res);
+        showToast("Скопировано в буфер обмена!", "success");
+      } catch (e) {
+        outputText.select();
+        document.execCommand("copy");
+        showToast("Скопировано в буфер обмена!", "success");
+      }
+    }
+
+    document.getElementById("convertBtn").addEventListener("click", handleConvert);
+    document.getElementById("copyBtn").addEventListener("click", handleCopy);
+
+    document.getElementById("pasteBtn").addEventListener("click", async () => {
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (clip) {
+          inputText.value = clip;
+          updateCounters();
+          showToast("Вставлено из буфера обмена", "info");
+        } else {
+          showToast("Буфер обмена пуст", "error");
+        }
+      } catch (e) {
+        showToast("Разрешите доступ к буферу или вставьте вручную", "error");
+        inputText.focus();
+      }
+    });
+
+    document.getElementById("swapBtn").addEventListener("click", () => {
+      const res = outputText.value;
+      if (!res) {
+        showToast("Нет результата для переноса!", "error");
+        return;
+      }
+      const prevIn = inputText.value;
+      inputText.value = res;
+      outputText.value = prevIn;
+      updateCounters();
+      showToast("Поля поменялись местами", "info");
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      inputText.value = "";
+      keyInput.value = "";
+      outputText.value = "";
+      updateCounters();
+      showToast("Поля очищены", "info");
+    });
+
+    // Горячая клавиша 'y' вне полей ввода
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA") {
+        if (e.key === "y" || e.key === "Y") {
+          e.preventDefault();
+          handleCopy();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
