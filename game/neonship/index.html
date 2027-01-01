@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Neon Dodge</title>
+<title>Neon Ship</title>
 <style>
   * {
     margin: 0;
@@ -129,7 +129,7 @@
   <span>РЕКОРД: <span id="best">0</span></span>
 </div>
 <div id="topRight">
-  <button class="iconBtn" id="pauseBtn" title="Пауза">❚❚</button>
+  <!--<button class="iconBtn" id="pauseBtn" title="Пауза">❚❚</button> -->
   <button class="iconBtn" id="fsBtn" title="Полный экран">⛶</button>
 </div>
 <div id="hint">Мышь · ← → · A D · Тач</div>
@@ -155,7 +155,7 @@
     mode: 'playing',
     paused: false,
     score: 0,
-    best: +(localStorage.getItem('neonDodgeBest') || 0),
+    best: +(localStorage.getItem('neonShipBest') || 0),
     elapsed: 0,
     spawnTimer: 0,
     coinTimer: 0,
