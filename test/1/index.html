@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>GTm | CryptoCoder </title>
+  <style>
+    :root {
+      --bg-base: #06080d;
+      --bg-surface: #0d111a;
+      --bg-surface-2: #141a27;
+      --bg-input: #090c13;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-indigo: #6366f1;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 10%, rgba(6, 182, 212, 0.10), transparent 35%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Навигация в стиле GTm Company */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(6, 8, 13, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand span {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Основной контент */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      max-width: 640px;
+    }
+
+    /* Карточка инструмента */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .meta-counter {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Кастомный тёмный выпадающий список (замена стандартного белого Android select) */
+    .custom-select {
+      position: relative;
+      width: 100%;
+    }
+
+    .custom-select-trigger {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .custom-select-trigger:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: #0b0f18;
+    }
+
+    .custom-select.open .custom-select-trigger {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    .trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .trigger-title {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .mode-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mode-pill.smart {
+      background: rgba(6, 182, 212, 0.14);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .mode-pill.nokey {
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .mode-pill.withkey {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+
+    .trigger-arrow {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .custom-select.open .trigger-arrow {
+      transform: rotate(180deg);
+      color: var(--accent-blue);
+    }
+
+    .custom-select-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #0d111a;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+      max-height: 330px;
+      overflow-y: auto;
+      z-index: 80;
+      display: none;
+      padding: 6px;
+    }
+
+    .custom-select.open .custom-select-dropdown {
+      display: block;
+      animation: dropIn 0.15s ease-out;
+    }
+
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .custom-select-dropdown::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-select-dropdown::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .custom-select-dropdown::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+
+    .dropdown-group-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-cyan);
+      padding: 10px 10px 5px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .dropdown-group-label:first-child {
+      margin-top: 0;
+      border-top: none;
+      padding-top: 6px;
+    }
+
+    .dropdown-group-label.key-group {
+      color: var(--accent-amber);
+    }
+
+    .dropdown-option {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .dropdown-option:hover {
+      background: var(--bg-surface-2);
+    }
+
+    .dropdown-option.selected {
+      background: rgba(59, 130, 246, 0.18);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .opt-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .dropdown-option.selected .opt-sub {
+      color: #93c5fd;
+    }
+
+    /* Переключатель режима: Кодировать / Декодировать */
+    .direction-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+    }
+
+    .dir-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .dir-btn:hover:not(:disabled) {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .dir-btn.active {
+      background: var(--bg-surface-2);
+      border-color: rgba(59, 130, 246, 0.45);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .dir-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Поля ввода */
+    input[type="text"], textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      font-family: var(--font-mono);
+      padding: 12px 14px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input[type="text"] {
+      color: #fbbf24;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+    }
+
+    textarea[readonly] {
+      background: #070a10;
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.22);
+    }
+
+    /* Скрытие поля ключа когда выбран режим "Без ключа" */
+    .key-group-hidden {
+      display: none !important;
+    }
+
+    .key-group-visible {
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface-2);
+      border-color: var(--border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-ghost:hover {
+      background: #1e2638;
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+      font-size: 0.95rem;
+      padding: 13px 20px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.42);
+    }
+
+    .btn-swap {
+      background: var(--bg-surface-2);
+      border-color: rgba(245, 158, 11, 0.3);
+      color: var(--accent-amber);
+      padding: 13px 16px;
+    }
+
+    .btn-swap:hover {
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .btn-clear {
+      background: var(--bg-surface-2);
+      border-color: var(--border);
+      color: var(--text-secondary);
+      padding: 13px 16px;
+    }
+
+    .btn-clear:hover {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    .btn-copy {
+      width: 100%;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      padding: 13px 20px;
+      font-size: 0.95rem;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent-green);
+      color: #042f2e;
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.32);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid currentColor;
+      opacity: 0.85;
+    }
+
+    /* Плавающее уведомление (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success { border-color: rgba(16, 185, 129, 0.5); color: #34d399; }
+    .toast.info    { border-color: rgba(59, 130, 246, 0.5); color: #93c5fd; }
+    .toast.error   { border-color: rgba(239, 68, 68, 0.5);  color: #fca5a5; }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 560px) {
+      .panel {
+        padding: 16px;
+      }
+      .actions-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .btn-primary {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <div>GTm 
+        <span> | CryptoCoder</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Конвертер кодировок и крипто-хешей</h1>
+      <p>Преобразование текста в Base4–Base85, URL, симметричное шифрование с ключом (AES-256, ChaCha20, XTEA, XOR, RC4, Vigenère) и хеширование (MD5, SHA, BLAKE2 + HMAC).</p>
+    </section>
+
+    <div class="panel">
+      <!-- 1. Выбор алгоритма и режима (Кодировать / Декодировать) -->
+      <div class="field-group">
+        <div class="field-header">
+          <label class="field-label" id="algoLabel">
+            <span class="step-num">1</span> Формат или алгоритм
+          </label>
+        </div>
+
+        <!-- Кастомный тёмный выпадающий список -->
+        <div class="custom-select" id="customSelect">
+          <button type="button" class="custom-select-trigger" id="customSelectTrigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="trigger-left">
+              <span class="trigger-title" id="selectedAlgoTitle">Base64</span>
+              <span class="mode-pill nokey" id="selectedModePill">Без ключа</span>
+            </span>
+            <svg class="trigger-arrow" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z"/>
+            </svg>
+          </button>
+
+          <div class="custom-select-dropdown" id="customSelectDropdown" role="listbox">
+            <!-- Умный режим -->
+            <div class="dropdown-group-label">Умный режим</div>
+            <button type="button" class="dropdown-option" data-algo="auto" data-category="smart" data-key="false" data-mode="dec-only" data-label="Автоопределение">
+              <span>Автоопределение</span>
+              <span class="opt-sub">Распознать и декодировать</span>
+            </button>
+
+            <!-- Без ключа: Кодирование / Декодирование -->
+            <div class="dropdown-group-label">Без ключа — Кодировка / Декодировка</div>
+            <button type="button" class="dropdown-option" data-algo="base4" data-category="nokey" data-key="false" data-mode="both" data-label="Base4">
+              <span>Base4</span>
+              <span class="opt-sub">0–3</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="base8" data-category="nokey" data-key="false" data-mode="both" data-label="Base8 / Octal">
+              <span>Base8 / Octal</span>
+              <span class="opt-sub">0–7</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="base16" data-category="nokey" data-key="false" data-mode="both" data-label="Base16 / Hex">
+              <span>Base16 / Hex</span>
+              <span class="opt-sub">0–9, A–F</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="base32" data-category="nokey" data-key="false" data-mode="both" data-label="Base32">
+              <span>Base32</span>
+              <span class="opt-sub">RFC 4648</span>
+            </button>
+            <button type="button" class="dropdown-option selected" data-algo="base64" data-category="nokey" data-key="false" data-mode="both" data-label="Base64">
+              <span>Base64</span>
+              <span class="opt-sub">UTF-8</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="base85" data-category="nokey" data-key="false" data-mode="both" data-label="Base85">
+              <span>Base85</span>
+              <span class="opt-sub">ASCII85</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="url" data-category="nokey" data-key="false" data-mode="both" data-label="URL">
+              <span>URL</span>
+              <span class="opt-sub">%XX</span>
+            </button>
+
+            <!-- Без ключа: Хеширование -->
+            <div class="dropdown-group-label">Без ключа — Хеширование</div>
+            <button type="button" class="dropdown-option" data-algo="MD5" data-category="nokey" data-key="false" data-mode="enc-only" data-label="MD5">
+              <span>MD5</span>
+              <span class="opt-sub">128-bit</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-1" data-category="nokey" data-key="false" data-mode="enc-only" data-label="SHA-1">
+              <span>SHA-1</span>
+              <span class="opt-sub">160-bit</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-224" data-category="nokey" data-key="false" data-mode="enc-only" data-label="SHA-224">
+              <span>SHA-224</span>
+              <span class="opt-sub">224-bit</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-256" data-category="nokey" data-key="false" data-mode="enc-only" data-label="SHA-256">
+              <span>SHA-256</span>
+              <span class="opt-sub">256-bit</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-384" data-category="nokey" data-key="false" data-mode="enc-only" data-label="SHA-384">
+              <span>SHA-384</span>
+              <span class="opt-sub">384-bit</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-512" data-category="nokey" data-key="false" data-mode="enc-only" data-label="SHA-512">
+              <span>SHA-512</span>
+              <span class="opt-sub">512-bit</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="BLAKE2b" data-category="nokey" data-key="false" data-mode="enc-only" data-label="BLAKE2b">
+              <span>BLAKE2b</span>
+              <span class="opt-sub">512-bit</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="BLAKE2s" data-category="nokey" data-key="false" data-mode="enc-only" data-label="BLAKE2s">
+              <span>BLAKE2s</span>
+              <span class="opt-sub">256-bit</span>
+            </button>
+
+            <!-- С ключом: Шифрование / Дешифрование -->
+            <div class="dropdown-group-label key-group">С ключом — Кодировка / Декодировка</div>
+            <button type="button" class="dropdown-option" data-algo="aes256" data-category="withkey" data-key="true" data-mode="both" data-label="AES-256-CTR + Base64">
+              <span>AES-256-CTR + Base64</span>
+              <span class="opt-sub">Стойкий AES-256</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="chacha20" data-category="withkey" data-key="true" data-mode="both" data-label="ChaCha20 + Base64">
+              <span>ChaCha20 + Base64</span>
+              <span class="opt-sub">Потоковый RFC 8439</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="xtea" data-category="withkey" data-key="true" data-mode="both" data-label="XTEA-CBC + Base64">
+              <span>XTEA-CBC + Base64</span>
+              <span class="opt-sub">Блочный 64-bit</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="xor" data-category="withkey" data-key="true" data-mode="both" data-label="XOR + Base64">
+              <span>XOR + Base64</span>
+              <span class="opt-sub">Побайтовый XOR</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="rc4" data-category="withkey" data-key="true" data-mode="both" data-label="RC4 + Base64">
+              <span>RC4 + Base64</span>
+              <span class="opt-sub">Потоковый шифр</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="vigenere" data-category="withkey" data-key="true" data-mode="both" data-label="Vigenère + Base64">
+              <span>Vigenère + Base64</span>
+              <span class="opt-sub">Байтовый сдвиг</span>
+            </button>
+
+            <!-- С ключом: HMAC-хеширование -->
+            <div class="dropdown-group-label key-group">С ключом — HMAC-хеширование</div>
+            <button type="button" class="dropdown-option" data-algo="MD5" data-category="withkey" data-key="true" data-mode="enc-only" data-label="HMAC-MD5">
+              <span>HMAC-MD5</span>
+              <span class="opt-sub">Только кодировка</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-1" data-category="withkey" data-key="true" data-mode="enc-only" data-label="HMAC-SHA-1">
+              <span>HMAC-SHA-1</span>
+              <span class="opt-sub">Только кодировка</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-224" data-category="withkey" data-key="true" data-mode="enc-only" data-label="HMAC-SHA-224">
+              <span>HMAC-SHA-224</span>
+              <span class="opt-sub">Только кодировка</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-256" data-category="withkey" data-key="true" data-mode="enc-only" data-label="HMAC-SHA-256">
+              <span>HMAC-SHA-256</span>
+              <span class="opt-sub">Только кодировка</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-384" data-category="withkey" data-key="true" data-mode="enc-only" data-label="HMAC-SHA-384">
+              <span>HMAC-SHA-384</span>
+              <span class="opt-sub">Только кодировка</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="SHA-512" data-category="withkey" data-key="true" data-mode="enc-only" data-label="HMAC-SHA-512">
+              <span>HMAC-SHA-512</span>
+              <span class="opt-sub">Только кодировка</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="BLAKE2b" data-category="withkey" data-key="true" data-mode="enc-only" data-label="HMAC-BLAKE2b">
+              <span>HMAC-BLAKE2b</span>
+              <span class="opt-sub">Только кодировка</span>
+            </button>
+            <button type="button" class="dropdown-option" data-algo="BLAKE2s" data-category="withkey" data-key="true" data-mode="enc-only" data-label="HMAC-BLAKE2s">
+              <span>HMAC-BLAKE2s</span>
+              <span class="opt-sub">Только кодировка</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Выбор действия: Кодировать или Декодировать -->
+        <div class="direction-bar" id="directionBar">
+          <button type="button" class="dir-btn active" id="dirEncBtn" data-dir="enc">Кодировать</button>
+          <button type="button" class="dir-btn" id="dirDecBtn" data-dir="dec">Декодировать</button>
+        </div>
+      </div>
+
+      <!-- 2. Исходный текст -->
+      <div class="field-group">
+        <div class="field-header">
+          <label class="field-label" for="inputText">
+            <span class="step-num">2</span> Исходный текст
+          </label>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="meta-counter" id="inputCounter">0 симв. | 0 Б</span>
+            <button type="button" class="btn btn-ghost" id="pasteBtn">Вставить из буфера</button>
+          </div>
+        </div>
+        <textarea id="inputText" placeholder="Введите или вставьте текст для преобразования..."></textarea>
+      </div>
+
+      <!-- 3. Ключ (появляется ТОЛЬКО при выборе режима «С ключом») -->
+      <div class="field-group key-group-hidden" id="keyFieldGroup">
+        <div class="field-header">
+          <label class="field-label" for="keyInput">
+            <span class="step-num">3</span> Секретный ключ
+          </label>
+          <span class="meta-counter">Обязательно для выбранного режима</span>
+        </div>
+        <input type="text" id="keyInput" placeholder="Введите ключ (например: my_secret_key)..." />
+      </div>
+
+      <!-- Кнопки действий -->
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="convertBtn">Преобразовать</button>
+        <button type="button" class="btn btn-swap" id="swapBtn" title="Поменять поля местами">⇅ Поменять</button>
+        <button type="button" class="btn btn-clear" id="clearBtn">Очистить</button>
+      </div>
+
+      <!-- Результат -->
+      <div class="field-group">
+        <div class="field-header">
+          <label class="field-label" for="outputText">
+            <span class="step-num" id="outputStepNum">3</span> Результат
+          </label>
+          <span class="meta-counter" id="outputCounter">0 симв.</span>
+        </div>
+        <textarea id="outputText" readonly placeholder="Здесь появится готовый результат..."></textarea>
+      </div>
+
+      <!-- Кнопка копирования -->
+      <button type="button" class="btn btn-copy" id="copyBtn">
+        Скопировать результат <span class="kbd">Y</span>
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    GTm | CryptoCoder шифрует ваш текст
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // --- УТИЛИТЫ UTF-8 И БАЙТОВ ---
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder("utf-8", { fatal: false });
+    const strictDecoder = new TextDecoder("utf-8", { fatal: true });
+
+    function strToBytes(str) {
+      return encoder.encode(str);
+    }
+
+    function bytesToStr(bytes, strict = false) {
+      return strict ? strictDecoder.decode(bytes) : decoder.decode(bytes);
+    }
+
+    function bytesToHex(bytes) {
+      return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function getRandomBytes(len) {
+      const out = new Uint8Array(len);
+      if (window.crypto && window.crypto.getRandomValues) {
+        window.crypto.getRandomValues(out);
+      } else {
+        for (let i = 0; i < len; i++) out[i] = Math.floor(Math.random() * 256);
+      }
+      return out;
+    }
+
+    function base64ToBytes(str) {
+      const clean = str.trim();
+      if (!clean) throw new Error("Введите зашифрованный текст!");
+      let bin;
+      try {
+        bin = atob(clean);
+      } catch (e) {
+        throw new Error("Неверный формат Base64 в зашифрованных данных");
+      }
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    // --- BASE4 ---
+    function toBase4(bytes) {
+      let out = "";
+      for (let i = 0; i < bytes.length; i++) {
+        const b = bytes[i];
+        out += ((b >> 6) & 3) + "" + ((b >> 4) & 3) + "" + ((b >> 2) & 3) + "" + (b & 3);
+      }
+      return out;
+    }
+
+    function fromBase4(str, strict = false) {
+      const clean = str.trim();
+      if (clean.length % 4 !== 0 || /[^0-3]/.test(clean)) {
+        throw new Error("Неверный формат Base4 (нужны только 0-3, длина кратна 4)");
+      }
+      const out = new Uint8Array(clean.length / 4);
+      for (let i = 0, j = 0; i < clean.length; i += 4, j++) {
+        out[j] =
+          (parseInt(clean[i], 10) << 6) |
+          (parseInt(clean[i + 1], 10) << 4) |
+          (parseInt(clean[i + 2], 10) << 2) |
+          parseInt(clean[i + 3], 10);
+      }
+      return bytesToStr(out, strict);
+    }
+
+    // --- BASE8 / OCTAL ---
+    function toBase8(bytes) {
+      return Array.from(bytes, b => b.toString(8).padStart(3, "0")).join(" ");
+    }
+
+    function fromBase8(str, strict = false) {
+      const parts = str.trim().split(/\s+/);
+      if (!parts[0]) return "";
+      const out = new Uint8Array(parts.length);
+      for (let i = 0; i < parts.length; i++) {
+        if (!/^[0-7]+$/.test(parts[i])) {
+          throw new Error("Неверный восьмеричный формат Base8");
+        }
+        const val = parseInt(parts[i], 8);
+        if (val > 255) throw new Error("Значение байта в Base8 превышает 377");
+        out[i] = val;
+      }
+      return bytesToStr(out, strict);
+    }
+
+    // --- BASE16 / HEX ---
+    function toBase16(bytes) {
+      return Array.from(bytes, b => b.toString(16).padStart(2, "0").toUpperCase()).join("");
+    }
+
+    function fromBase16(str, strict = false) {
+      const clean = str.trim();
+      if (clean.length % 2 !== 0 || /[^0-9a-fA-F]/.test(clean)) {
+        throw new Error("Неверный формат Base16 / Hex");
+      }
+      const out = new Uint8Array(clean.length / 2);
+      for (let i = 0; i < clean.length; i += 2) {
+        out[i / 2] = parseInt(clean.slice(i, i + 2), 16);
+      }
+      return bytesToStr(out, strict);
+    }
+
+    // --- BASE32 (RFC 4648) ---
+    const B32_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    function toBase32(bytes) {
+      let bits = 0, value = 0, output = "";
+      for (let i = 0; i < bytes.length; i++) {
+        value = (value << 8) | bytes[i];
+        bits += 8;
+        while (bits >= 5) {
+          output += B32_ALPHABET[(value >>> (bits - 5)) & 31];
+          bits -= 5;
+        }
+      }
+      if (bits > 0) {
+        output += B32_ALPHABET[(value << (5 - bits)) & 31];
+      }
+      while (output.length % 8 !== 0) {
+        output += "=";
+      }
+      return output;
+    }
+
+    function fromBase32(str, strict = false) {
+      const clean = str.trim().toUpperCase().replace(/=+$/, "");
+      if (/[^A-Z2-7]/.test(clean)) {
+        throw new Error("Неверный формат Base32");
+      }
+      let bits = 0, value = 0;
+      const out = [];
+      for (let i = 0; i < clean.length; i++) {
+        value = (value << 5) | B32_ALPHABET.indexOf(clean[i]);
+        bits += 5;
+        if (bits >= 8) {
+          out.push((value >>> (bits - 8)) & 255);
+          bits -= 8;
+        }
+      }
+      return bytesToStr(new Uint8Array(out), strict);
+    }
+
+    // --- BASE64 (UTF-8 SAFE) ---
+    function toBase64(bytes) {
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function fromBase64(str, strict = false) {
+      return bytesToStr(base64ToBytes(str), strict);
+    }
+
+    // --- BASE85 (RFC 1924 / Python b85encode compatible) ---
+    const B85_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~";
+    function toBase85(bytes) {
+      const pad = (4 - (bytes.length % 4)) % 4;
+      const padded = new Uint8Array(bytes.length + pad);
+      padded.set(bytes);
+      let out = "";
+      for (let i = 0; i < padded.length; i += 4) {
+        let num = ((padded[i] << 24) >>> 0) + (padded[i + 1] << 16) + (padded[i + 2] << 8) + padded[i + 3];
+        const chars = new Array(5);
+        for (let j = 4; j >= 0; j--) {
+          chars[j] = B85_ALPHABET[num % 85];
+          num = Math.floor(num / 85);
+        }
+        out += chars.join("");
+      }
+      return pad ? out.slice(0, out.length - pad) : out;
+    }
+
+    function fromBase85(str, strict = false) {
+      const clean = str.trim();
+      if (!clean) return "";
+      const pad = (5 - (clean.length % 5)) % 5;
+      const padded = clean + "~".repeat(pad);
+      const out = [];
+      for (let i = 0; i < padded.length; i += 5) {
+        let num = 0;
+        for (let j = 0; j < 5; j++) {
+          const idx = B85_ALPHABET.indexOf(padded[i + j]);
+          if (idx === -1) throw new Error("Неверный символ для Base85");
+          num = num * 85 + idx;
+        }
+        if (num > 0xffffffff) throw new Error("Переполнение блока Base85");
+        out.push((num >>> 24) & 255, (num >>> 16) & 255, (num >>> 8) & 255, num & 255);
+      }
+      const trimmed = pad ? new Uint8Array(out.slice(0, out.length - pad)) : new Uint8Array(out);
+      return bytesToStr(trimmed, strict);
+    }
+
+    // --- КРИПТОГРАФИЧЕСКИЕ ХЕШИ (ЧИСТЫЙ JS) ---
+
+    // 1. MD5 (RFC 1321)
+    function md5Bytes(msg) {
+      const s = [
+        7,12,17,22, 7,12,17,22, 7,12,17,22, 7,12,17,22,
+        5, 9,14,20, 5, 9,14,20, 5, 9,14,20, 5, 9,14,20,
+        4,11,16,23, 4,11,16,23, 4,11,16,23, 4,11,16,23,
+        6,10,15,21, 6,10,15,21, 6,10,15,21, 6,10,15,21
+      ];
+      const K = new Uint32Array(64);
+      for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296);
+
+      const origLenBits = msg.length * 8;
+      const padLen = ((56 - ((msg.length + 1) % 64)) + 64) % 64;
+      const total = new Uint8Array(msg.length + 1 + padLen + 8);
+      total.set(msg);
+      total[msg.length] = 0x80;
+      const dv = new DataView(total.buffer);
+      dv.setUint32(total.length - 8, origLenBits >>> 0, true);
+      dv.setUint32(total.length - 4, Math.floor(origLenBits / 4294967296), true);
+
+      let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+      const M = new Uint32Array(16);
+
+      for (let offset = 0; offset < total.length; offset += 64) {
+        for (let i = 0; i < 16; i++) M[i] = dv.getUint32(offset + i * 4, true);
+        let A = a0, B = b0, C = c0, D = d0;
+        for (let i = 0; i < 64; i++) {
+          let F, g;
+          if (i < 16) { F = (B & C) | (~B & D); g = i; }
+          else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+          else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+          else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+          const sum = (A + F + K[i] + M[g]) >>> 0;
+          A = D; D = C; C = B;
+          B = (B + ((sum << s[i]) | (sum >>> (32 - s[i])))) >>> 0;
+        }
+        a0 = (a0 + A) >>> 0;
+        b0 = (b0 + B) >>> 0;
+        c0 = (c0 + C) >>> 0;
+        d0 = (d0 + D) >>> 0;
+      }
+      const out = new Uint8Array(16);
+      const outDv = new DataView(out.buffer);
+      outDv.setUint32(0, a0, true);
+      outDv.setUint32(4, b0, true);
+      outDv.setUint32(8, c0, true);
+      outDv.setUint32(12, d0, true);
+      return out;
+    }
+
+    // 2. SHA-224 и SHA-256 (FIPS 180-4)
+    function sha256FamilyBytes(msg, is224 = false) {
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const H = is224
+        ? [0xc1059ed8,0x367cd507,0x3070dd17,0xf70e5939,0xffc00b31,0x68581511,0x64f98fa7,0xbefa4fa4]
+        : [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const bitLen = msg.length * 8;
+      const padLen = ((56 - ((msg.length + 1) % 64)) + 64) % 64;
+      const total = new Uint8Array(msg.length + 1 + padLen + 8);
+      total.set(msg);
+      total[msg.length] = 0x80;
+      const dv = new DataView(total.buffer);
+      dv.setUint32(total.length - 8, Math.floor(bitLen / 4294967296), false);
+      dv.setUint32(total.length - 4, bitLen >>> 0, false);
+
+      const W = new Uint32Array(64);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+      for (let off = 0; off < total.length; off += 64) {
+        for (let i = 0; i < 16; i++) W[i] = dv.getUint32(off + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+          const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+          W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0;
+          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+        H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+      }
+      const words = is224 ? 7 : 8;
+      const out = new Uint8Array(words * 4);
+      const outDv = new DataView(out.buffer);
+      for (let i = 0; i < words; i++) outDv.setUint32(i * 4, H[i], false);
+      return out;
+    }
+
+    function sha224Bytes(msg) { return sha256FamilyBytes(msg, true); }
+    function sha256Bytes(msg) { return sha256FamilyBytes(msg, false); }
+
+    // 3. BLAKE2s (RFC 7693)
+    function blake2sBytes(msg) {
+      const IV = new Uint32Array([
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+        0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+      ]);
+      const SIGMA = [
+        [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+        [14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3],
+        [11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4],
+        [7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8],
+        [9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13],
+        [2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9],
+        [12,5,1,15,14,13,4,10,0,7,6,3,9,2,8,11],
+        [13,11,7,14,12,1,3,9,5,0,15,4,8,6,2,10],
+        [6,15,14,9,11,3,0,8,12,2,13,7,1,4,10,5],
+        [10,2,8,4,7,6,1,5,15,11,9,14,3,12,13,0]
+      ];
+      const h = new Uint32Array(IV);
+      h[0] ^= 0x01010020;
+
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+      const v = new Uint32Array(16);
+      const m = new Uint32Array(16);
+
+      function compress(block, tLow, tHigh, last) {
+        for (let i = 0; i < 8; i++) { v[i] = h[i]; v[i + 8] = IV[i]; }
+        v[12] ^= tLow;
+        v[13] ^= tHigh;
+        if (last) v[14] = ~v[14];
+        const dv = new DataView(block.buffer, block.byteOffset, 64);
+        for (let i = 0; i < 16; i++) m[i] = dv.getUint32(i * 4, true);
+
+        const G = (a, b, c, d, x, y) => {
+          v[a] = (v[a] + v[b] + x) >>> 0; v[d] = rotr(v[d] ^ v[a], 16);
+          v[c] = (v[c] + v[d]) >>> 0;     v[b] = rotr(v[b] ^ v[c], 12);
+          v[a] = (v[a] + v[b] + y) >>> 0; v[d] = rotr(v[d] ^ v[a], 8);
+          v[c] = (v[c] + v[d]) >>> 0;     v[b] = rotr(v[b] ^ v[c], 7);
+        };
+        for (let r = 0; r < 10; r++) {
+          const s = SIGMA[r];
+          G(0,4,8,12, m[s[0]], m[s[1]]);
+          G(1,5,9,13, m[s[2]], m[s[3]]);
+          G(2,6,10,14, m[s[4]], m[s[5]]);
+          G(3,7,11,15, m[s[6]], m[s[7]]);
+          G(0,5,10,15, m[s[8]], m[s[9]]);
+          G(1,6,11,12, m[s[10]], m[s[11]]);
+          G(2,7,8,13, m[s[12]], m[s[13]]);
+          G(3,4,9,14, m[s[14]], m[s[15]]);
+        }
+        for (let i = 0; i < 8; i++) h[i] ^= v[i] ^ v[i + 8];
+      }
+
+      const len = msg.length;
+      const numBlocks = Math.max(1, Math.ceil(len / 64));
+      for (let b = 0; b < numBlocks; b++) {
+        const start = b * 64;
+        const end = Math.min(start + 64, len);
+        const block = new Uint8Array(64);
+        if (end > start) block.set(msg.subarray(start, end));
+        const isLast = b === numBlocks - 1;
+        compress(block, end >>> 0, Math.floor(end / 4294967296), isLast);
+      }
+      const out = new Uint8Array(32);
+      const outDv = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) outDv.setUint32(i * 4, h[i], true);
+      return out;
+    }
+
+    // 4. BLAKE2b (RFC 7693, BigInt 64-bit)
+    function blake2bBytes(msg) {
+      const IV = [
+        0x6a09e667f3bcc908n, 0xbb67ae8584caa73bn, 0x3c6ef372fe94f82bn, 0xa54ff53a5f1d36f1n,
+        0x510e527fade682d1n, 0x9b05688c2b3e6c1fn, 0x1f83d9abfb41bd6bn, 0x5be0cd19137e2179n
+      ];
+      const SIGMA = [
+        [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+        [14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3],
+        [11,8,12,0,5,2,15,13,10,14,3,6,7,1,9,4],
+        [7,9,3,1,13,12,11,14,2,6,5,10,4,0,15,8],
+        [9,0,5,7,2,4,10,15,14,1,11,12,6,8,3,13],
+        [2,12,6,10,0,11,8,3,4,13,7,5,15,14,1,9],
+        [12,5,1,15,14,13,4,10,0,7,6,3,9,2,8,11],
+        [13,11,7,14,12,1,3,9,5,0,15,4,8,6,2,10],
+        [6,15,14,9,11,3,0,8,12,2,13,7,1,4,10,5],
+        [10,2,8,4,7,6,1,5,15,11,9,14,3,12,13,0],
+        [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+        [14,10,4,8,9,15,13,6,1,12,0,2,11,7,5,3]
+      ];
+      const MASK64 = 0xffffffffffffffffn;
+      const rotr64 = (x, n) => ((x >> n) | (x << (64n - n))) & MASK64;
+      const h = IV.slice();
+      h[0] ^= 0x01010040n;
+
+      const v = new Array(16);
+      const m = new Array(16);
+
+      function compress(block, tLow, last) {
+        for (let i = 0; i < 8; i++) { v[i] = h[i]; v[i + 8] = IV[i]; }
+        v[12] ^= tLow;
+        if (last) v[14] = (~v[14]) & MASK64;
+        const dv = new DataView(block.buffer, block.byteOffset, 128);
+        for (let i = 0; i < 16; i++) m[i] = dv.getBigUint64(i * 8, true);
+
+        const G = (a, b, c, d, x, y) => {
+          v[a] = (v[a] + v[b] + x) & MASK64; v[d] = rotr64(v[d] ^ v[a], 32n);
+          v[c] = (v[c] + v[d]) & MASK64;     v[b] = rotr64(v[b] ^ v[c], 24n);
+          v[a] = (v[a] + v[b] + y) & MASK64; v[d] = rotr64(v[d] ^ v[a], 16n);
+          v[c] = (v[c] + v[d]) & MASK64;     v[b] = rotr64(v[b] ^ v[c], 63n);
+        };
+        for (let r = 0; r < 12; r++) {
+          const s = SIGMA[r];
+          G(0,4,8,12, m[s[0]], m[s[1]]);
+          G(1,5,9,13, m[s[2]], m[s[3]]);
+          G(2,6,10,14, m[s[4]], m[s[5]]);
+          G(3,7,11,15, m[s[6]], m[s[7]]);
+          G(0,5,10,15, m[s[8]], m[s[9]]);
+          G(1,6,11,12, m[s[10]], m[s[11]]);
+          G(2,7,8,13, m[s[12]], m[s[13]]);
+          G(3,4,9,14, m[s[14]], m[s[15]]);
+        }
+        for (let i = 0; i < 8; i++) h[i] = (h[i] ^ v[i] ^ v[i + 8]) & MASK64;
+      }
+
+      const len = msg.length;
+      const numBlocks = Math.max(1, Math.ceil(len / 128));
+      for (let b = 0; b < numBlocks; b++) {
+        const start = b * 128;
+        const end = Math.min(start + 128, len);
+        const block = new Uint8Array(128);
+        if (end > start) block.set(msg.subarray(start, end));
+        compress(block, BigInt(end), b === numBlocks - 1);
+      }
+      const out = new Uint8Array(64);
+      const outDv = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) outDv.setBigUint64(i * 8, h[i], true);
+      return out;
+    }
+
+    // --- ОБРАТИМЫЕ ШИФРЫ С КЛЮЧОМ (КОДИРОВАТЬ <-> ДЕКОДИРОВАТЬ) ---
+
+    function requireKey(keyBytes) {
+      if (!keyBytes || keyBytes.length === 0) {
+        throw new Error("Для выбранного шифра обязательно введите секретный ключ!");
+      }
+    }
+
+    // 1. XOR + Base64
+    function xorBytes(dataBytes, keyBytes) {
+      requireKey(keyBytes);
+      const res = new Uint8Array(dataBytes.length);
+      for (let i = 0; i < dataBytes.length; i++) {
+        res[i] = dataBytes[i] ^ keyBytes[i % keyBytes.length];
+      }
+      return res;
+    }
+
+    // 2. AES-256-CTR + Base64 (FIPS 197, чистый JS — работает на file:// и https://)
+    const AES_SBOX = new Uint8Array([
+      0x63,0x7c,0x77,0x7b,0xf2,0x6b,0x6f,0xc5,0x30,0x01,0x67,0x2b,0xfe,0xd7,0xab,0x76,
+      0xca,0x82,0xc9,0x7d,0xfa,0x59,0x47,0xf0,0xad,0xd4,0xa2,0xaf,0x9c,0xa4,0x72,0xc0,
+      0xb7,0xfd,0x93,0x26,0x36,0x3f,0xf7,0xcc,0x34,0xa5,0xe5,0xf1,0x71,0xd8,0x31,0x15,
+      0x04,0xc7,0x23,0xc3,0x18,0x96,0x05,0x9a,0x07,0x12,0x80,0xe2,0xeb,0x27,0xb2,0x75,
+      0x09,0x83,0x2c,0x1a,0x1b,0x6e,0x5a,0xa0,0x52,0x3b,0xd6,0xb3,0x29,0xe3,0x2f,0x84,
+      0x53,0xd1,0x00,0xed,0x20,0xfc,0xb1,0x5b,0x6a,0xcb,0xbe,0x39,0x4a,0x4c,0x58,0xcf,
+      0xd0,0xef,0xaa,0xfb,0x43,0x4d,0x33,0x85,0x45,0xf9,0x02,0x7f,0x50,0x3c,0x9f,0xa8,
+      0x51,0xa3,0x40,0x8f,0x92,0x9d,0x38,0xf5,0xbc,0xb6,0xda,0x21,0x10,0xff,0xf3,0xd2,
+      0xcd,0x0c,0x13,0xec,0x5f,0x97,0x44,0x17,0xc4,0xa7,0x7e,0x3d,0x64,0x5d,0x19,0x73,
+      0x60,0x81,0x4f,0xdc,0x22,0x2a,0x90,0x88,0x46,0xee,0xb8,0x14,0xde,0x5e,0x0b,0xdb,
+      0xe0,0x32,0x3a,0x0a,0x49,0x06,0x24,0x5c,0xc2,0xd3,0xac,0x62,0x91,0x95,0xe4,0x79,
+      0xe7,0xc8,0x37,0x6d,0x8d,0xd5,0x4e,0xa9,0x6c,0x56,0xf4,0xea,0x65,0x7a,0xae,0x08,
+      0xba,0x78,0x25,0x2e,0x1c,0xa6,0xb4,0xc6,0xe8,0xdd,0x74,0x1f,0x4b,0xbd,0x8b,0x8a,
+      0x70,0x3e,0xb5,0x66,0x48,0x03,0xf6,0x0e,0x61,0x35,0x57,0xb9,0x86,0xc1,0x1d,0x9e,
+      0xe1,0xf8,0x98,0x11,0x69,0xd9,0x8e,0x94,0x9b,0x1e,0x87,0xe9,0xce,0x55,0x28,0xdf,
+      0x8c,0xa1,0x89,0x0d,0xbf,0xe6,0x42,0x68,0x41,0x99,0x2d,0x0f,0xb0,0x54,0xbb,0x16
+    ]);
+
+    function aes256KeyExpansion(key32) {
+      const w = new Uint8Array(240);
+      w.set(key32);
+      const rcon = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40];
+      let bytesGenerated = 32;
+      let rconIdx = 0;
+      const temp = new Uint8Array(4);
+
+      while (bytesGenerated < 240) {
+        for (let i = 0; i < 4; i++) temp[i] = w[bytesGenerated - 4 + i];
+        if (bytesGenerated % 32 === 0) {
+          const t0 = temp[0];
+          temp[0] = AES_SBOX[temp[1]] ^ rcon[rconIdx++];
+          temp[1] = AES_SBOX[temp[2]];
+          temp[2] = AES_SBOX[temp[3]];
+          temp[3] = AES_SBOX[t0];
+        } else if (bytesGenerated % 32 === 16) {
+          for (let i = 0; i < 4; i++) temp[i] = AES_SBOX[temp[i]];
+        }
+        for (let i = 0; i < 4; i++) {
+          w[bytesGenerated] = w[bytesGenerated - 32] ^ temp[i];
+          bytesGenerated++;
+        }
+      }
+      return w;
+    }
+
+    function aes256EncryptBlock(input16, roundKeys) {
+      const s = new Uint8Array(input16);
+      const xtime = a => ((a << 1) ^ ((a & 0x80) ? 0x1b : 0)) & 0xff;
+
+      for (let i = 0; i < 16; i++) s[i] ^= roundKeys[i];
+
+      for (let round = 1; round <= 14; round++) {
+        // SubBytes
+        for (let i = 0; i < 16; i++) s[i] = AES_SBOX[s[i]];
+
+        // ShiftRows
+        let t = s[1]; s[1] = s[5]; s[5] = s[9]; s[9] = s[13]; s[13] = t;
+        t = s[2]; s[2] = s[10]; s[10] = t;
+        t = s[6]; s[6] = s[14]; s[14] = t;
+        t = s[15]; s[15] = s[11]; s[11] = s[7]; s[7] = s[3]; s[3] = t;
+
+        // MixColumns (кроме 14-го раунда)
+        if (round < 14) {
+          for (let c = 0; c < 4; c++) {
+            const i = c * 4;
+            const a0 = s[i], a1 = s[i + 1], a2 = s[i + 2], a3 = s[i + 3];
+            const xorAll = a0 ^ a1 ^ a2 ^ a3;
+            s[i]     = a0 ^ xorAll ^ xtime(a0 ^ a1);
+            s[i + 1] = a1 ^ xorAll ^ xtime(a1 ^ a2);
+            s[i + 2] = a2 ^ xorAll ^ xtime(a2 ^ a3);
+            s[i + 3] = a3 ^ xorAll ^ xtime(a3 ^ a0);
+          }
+        }
+
+        // AddRoundKey
+        const rkOff = round * 16;
+        for (let i = 0; i < 16; i++) s[i] ^= roundKeys[rkOff + i];
+      }
+      return s;
+    }
+
+    function aes256CtrCrypt(dataBytes, keyBytes, iv16) {
+      const key32 = sha256Bytes(keyBytes);
+      const roundKeys = aes256KeyExpansion(key32);
+      const counter = new Uint8Array(iv16);
+      const out = new Uint8Array(dataBytes.length);
+
+      for (let off = 0; off < dataBytes.length; off += 16) {
+        const keystream = aes256EncryptBlock(counter, roundKeys);
+        const end = Math.min(off + 16, dataBytes.length);
+        for (let i = off; i < end; i++) {
+          out[i] = dataBytes[i] ^ keystream[i - off];
+        }
+        // Инкремент 128-битного счётчика (big-endian)
+        for (let j = 15; j >= 0; j--) {
+          counter[j] = (counter[j] + 1) & 0xff;
+          if (counter[j] !== 0) break;
+        }
+      }
+      return out;
+    }
+
+    function aes256Encrypt(dataBytes, keyBytes) {
+      requireKey(keyBytes);
+      const iv = getRandomBytes(16);
+      const cipher = aes256CtrCrypt(dataBytes, keyBytes, iv);
+      const combined = new Uint8Array(16 + cipher.length);
+      combined.set(iv);
+      combined.set(cipher, 16);
+      return toBase64(combined);
+    }
+
+    function aes256Decrypt(rawBase64, keyBytes) {
+      requireKey(keyBytes);
+      const combined = base64ToBytes(rawBase64);
+      if (combined.length < 16) {
+        throw new Error("Некорректные данные AES-256 (слишком короткий блок)");
+      }
+      const iv = combined.subarray(0, 16);
+      const cipher = combined.subarray(16);
+      const plain = aes256CtrCrypt(cipher, keyBytes, iv);
+      return bytesToStr(plain, false);
+    }
+
+    // 3. ChaCha20 + Base64 (RFC 8439)
+    function chacha20Crypt(dataBytes, keyBytes, nonce12) {
+      const key32 = sha256Bytes(keyBytes);
+      const keyDv = new DataView(key32.buffer);
+      const nonceDv = new DataView(nonce12.buffer, nonce12.byteOffset, 12);
+
+      const state = new Uint32Array(16);
+      state[0] = 0x61707865;
+      state[1] = 0x3320646e;
+      state[2] = 0x79622d32;
+      state[3] = 0x6b206574;
+      for (let i = 0; i < 8; i++) state[4 + i] = keyDv.getUint32(i * 4, true);
+      state[12] = 1; // counter = 1 (RFC 8439)
+      state[13] = nonceDv.getUint32(0, true);
+      state[14] = nonceDv.getUint32(4, true);
+      state[15] = nonceDv.getUint32(8, true);
+
+      const rotl = (v, n) => ((v << n) | (v >>> (32 - n))) >>> 0;
+      const w = new Uint32Array(16);
+      const blockBytes = new Uint8Array(64);
+      const blockDv = new DataView(blockBytes.buffer);
+      const out = new Uint8Array(dataBytes.length);
+
+      const qr = (a, b, c, d) => {
+        w[a] = (w[a] + w[b]) >>> 0; w[d] = rotl(w[d] ^ w[a], 16);
+        w[c] = (w[c] + w[d]) >>> 0; w[b] = rotl(w[b] ^ w[c], 12);
+        w[a] = (w[a] + w[b]) >>> 0; w[d] = rotl(w[d] ^ w[a], 8);
+        w[c] = (w[c] + w[d]) >>> 0; w[b] = rotl(w[b] ^ w[c], 7);
+      };
+
+      for (let off = 0; off < dataBytes.length; off += 64) {
+        w.set(state);
+        for (let r = 0; r < 10; r++) {
+          qr(0, 4, 8, 12); qr(1, 5, 9, 13); qr(2, 6, 10, 14); qr(3, 7, 11, 15);
+          qr(0, 5, 10, 15); qr(1, 6, 11, 12); qr(2, 7, 8, 13); qr(3, 4, 9, 14);
+        }
+        for (let i = 0; i < 16; i++) {
+          blockDv.setUint32(i * 4, (w[i] + state[i]) >>> 0, true);
+        }
+        const end = Math.min(off + 64, dataBytes.length);
+        for (let i = off; i < end; i++) {
+          out[i] = dataBytes[i] ^ blockBytes[i - off];
+        }
+        state[12] = (state[12] + 1) >>> 0;
+      }
+      return out;
+    }
+
+    function chacha20Encrypt(dataBytes, keyBytes) {
+      requireKey(keyBytes);
+      const nonce = getRandomBytes(12);
+      const cipher = chacha20Crypt(dataBytes, keyBytes, nonce);
+      const combined = new Uint8Array(12 + cipher.length);
+      combined.set(nonce);
+      combined.set(cipher, 12);
+      return toBase64(combined);
+    }
+
+    function chacha20Decrypt(rawBase64, keyBytes) {
+      requireKey(keyBytes);
+      const combined = base64ToBytes(rawBase64);
+      if (combined.length < 12) {
+        throw new Error("Некорректные данные ChaCha20 (слишком короткий блок)");
+      }
+      const nonce = combined.subarray(0, 12);
+      const cipher = combined.subarray(12);
+      const plain = chacha20Crypt(cipher, keyBytes, nonce);
+      return bytesToStr(plain, false);
+    }
+
+    // 4. XTEA-CBC + Base64 (64-битный блочный шифр, 32 раунда)
+    function xteaEncryptBlock(v0, v1, k) {
+      let sum = 0;
+      const delta = 0x9E3779B9;
+      for (let i = 0; i < 32; i++) {
+        v0 = (v0 + ((((v1 << 4) ^ (v1 >>> 5)) + v1) ^ (sum + k[sum & 3]))) >>> 0;
+        sum = (sum + delta) >>> 0;
+        v1 = (v1 + ((((v0 << 4) ^ (v0 >>> 5)) + v0) ^ (sum + k[(sum >>> 11) & 3]))) >>> 0;
+      }
+      return [v0, v1];
+    }
+
+    function xteaDecryptBlock(v0, v1, k) {
+      const delta = 0x9E3779B9;
+      let sum = (delta * 32) >>> 0;
+      for (let i = 0; i < 32; i++) {
+        v1 = (v1 - ((((v0 << 4) ^ (v0 >>> 5)) + v0) ^ (sum + k[(sum >>> 11) & 3]))) >>> 0;
+        sum = (sum - delta) >>> 0;
+        v0 = (v0 - ((((v1 << 4) ^ (v1 >>> 5)) + v1) ^ (sum + k[sum & 3]))) >>> 0;
+      }
+      return [v0, v1];
+    }
+
+    function xteaEncrypt(dataBytes, keyBytes) {
+      requireKey(keyBytes);
+      const key16 = sha256Bytes(keyBytes).subarray(0, 16);
+      const kDv = new DataView(key16.buffer, key16.byteOffset, 16);
+      const k = [kDv.getUint32(0, false), kDv.getUint32(4, false), kDv.getUint32(8, false), kDv.getUint32(12, false)];
+
+      // PKCS#7 padding до кратности 8 байтам
+      const padLen = 8 - (dataBytes.length % 8);
+      const padded = new Uint8Array(dataBytes.length + padLen);
+      padded.set(dataBytes);
+      padded.fill(padLen, dataBytes.length);
+
+      const iv = getRandomBytes(8);
+      const out = new Uint8Array(8 + padded.length);
+      out.set(iv);
+
+      const pDv = new DataView(padded.buffer);
+      const oDv = new DataView(out.buffer);
+      let prev0 = oDv.getUint32(0, false);
+      let prev1 = oDv.getUint32(4, false);
+
+      for (let off = 0; off < padded.length; off += 8) {
+        const b0 = (pDv.getUint32(off, false) ^ prev0) >>> 0;
+        const b1 = (pDv.getUint32(off + 4, false) ^ prev1) >>> 0;
+        const [c0, c1] = xteaEncryptBlock(b0, b1, k);
+        oDv.setUint32(8 + off, c0, false);
+        oDv.setUint32(8 + off + 4, c1, false);
+        prev0 = c0;
+        prev1 = c1;
+      }
+      return toBase64(out);
+    }
+
+    function xteaDecrypt(rawBase64, keyBytes) {
+      requireKey(keyBytes);
+      const combined = base64ToBytes(rawBase64);
+      if (combined.length < 16 || combined.length % 8 !== 0) {
+        throw new Error("Некорректные данные XTEA (неверная длина блока)");
+      }
+      const key16 = sha256Bytes(keyBytes).subarray(0, 16);
+      const kDv = new DataView(key16.buffer, key16.byteOffset, 16);
+      const k = [kDv.getUint32(0, false), kDv.getUint32(4, false), kDv.getUint32(8, false), kDv.getUint32(12, false)];
+
+      const cDv = new DataView(combined.buffer, combined.byteOffset, combined.length);
+      let prev0 = cDv.getUint32(0, false);
+      let prev1 = cDv.getUint32(4, false);
+      const padded = new Uint8Array(combined.length - 8);
+      const pDv = new DataView(padded.buffer);
+
+      for (let off = 8; off < combined.length; off += 8) {
+        const c0 = cDv.getUint32(off, false);
+        const c1 = cDv.getUint32(off + 4, false);
+        const [d0, d1] = xteaDecryptBlock(c0, c1, k);
+        pDv.setUint32(off - 8, (d0 ^ prev0) >>> 0, false);
+        pDv.setUint32(off - 4, (d1 ^ prev1) >>> 0, false);
+        prev0 = c0;
+        prev1 = c1;
+      }
+
+      const padLen = padded[padded.length - 1];
+      if (padLen < 1 || padLen > 8 || padLen > padded.length) {
+        throw new Error("Неверный ключ или повреждённый шифртекст XTEA");
+      }
+      for (let i = padded.length - padLen; i < padded.length; i++) {
+        if (padded[i] !== padLen) {
+          throw new Error("Неверный ключ или повреждённый шифртекст XTEA");
+        }
+      }
+      return bytesToStr(padded.subarray(0, padded.length - padLen), false);
+    }
+
+    // 5. RC4 + Base64
+    function rc4Crypt(dataBytes, keyBytes) {
+      requireKey(keyBytes);
+      const k = keyBytes.length > 256 ? sha256Bytes(keyBytes) : keyBytes;
+      const S = new Uint8Array(256);
+      for (let i = 0; i < 256; i++) S[i] = i;
+
+      let j = 0;
+      for (let i = 0; i < 256; i++) {
+        j = (j + S[i] + k[i % k.length]) & 0xff;
+        const tmp = S[i]; S[i] = S[j]; S[j] = tmp;
+      }
+
+      const out = new Uint8Array(dataBytes.length);
+      let i = 0;
+      j = 0;
+      for (let n = 0; n < dataBytes.length; n++) {
+        i = (i + 1) & 0xff;
+        j = (j + S[i]) & 0xff;
+        const tmp = S[i]; S[i] = S[j]; S[j] = tmp;
+        const rnd = S[(S[i] + S[j]) & 0xff];
+        out[n] = dataBytes[n] ^ rnd;
+      }
+      return out;
+    }
+
+    // 6. Vigenère (байтовый по UTF-8) + Base64
+    function vigenereByteEncode(dataBytes, keyBytes) {
+      requireKey(keyBytes);
+      const out = new Uint8Array(dataBytes.length);
+      for (let i = 0; i < dataBytes.length; i++) {
+        out[i] = (dataBytes[i] + keyBytes[i % keyBytes.length]) & 0xff;
+      }
+      return toBase64(out);
+    }
+
+    function vigenereByteDecode(rawBase64, keyBytes) {
+      requireKey(keyBytes);
+      const cipherBytes = base64ToBytes(rawBase64);
+      const out = new Uint8Array(cipherBytes.length);
+      for (let i = 0; i < cipherBytes.length; i++) {
+        out[i] = (cipherBytes[i] - keyBytes[i % keyBytes.length] + 256) & 0xff;
+      }
+      return bytesToStr(out, false);
+    }
+
+    // Универсальный HMAC (RFC 2104)
+    async function computeHashOrHmac(algo, dataBytes, keyBytes, useKey) {
+      if (useKey && (!keyBytes || keyBytes.length === 0)) {
+        throw new Error("Для HMAC-хеширования с ключом введите секретный ключ!");
+      }
+
+      if (["SHA-1", "SHA-256", "SHA-384", "SHA-512"].includes(algo) && window.crypto && window.crypto.subtle) {
+        if (useKey) {
+          const cryptoKey = await crypto.subtle.importKey(
+            "raw", keyBytes, { name: "HMAC", hash: { name: algo } }, false, ["sign"]
+          );
+          const sig = await crypto.subtle.sign("HMAC", cryptoKey, dataBytes);
+          return bytesToHex(new Uint8Array(sig));
+        } else {
+          const digest = await crypto.subtle.digest(algo, dataBytes);
+          return bytesToHex(new Uint8Array(digest));
+        }
+      }
+
+      const fnMap = {
+        "MD5": { fn: md5Bytes, blockSize: 64 },
+        "SHA-224": { fn: sha224Bytes, blockSize: 64 },
+        "SHA-256": { fn: sha256Bytes, blockSize: 64 },
+        "BLAKE2s": { fn: blake2sBytes, blockSize: 64 },
+        "BLAKE2b": { fn: blake2bBytes, blockSize: 128 }
+      };
+      const entry = fnMap[algo];
+      if (!entry) {
+        throw new Error("Алгоритм " + algo + " требует HTTPS-контекст браузера.");
+      }
+      const { fn, blockSize } = entry;
+      if (!useKey) {
+        return bytesToHex(fn(dataBytes));
+      }
+      let k = keyBytes;
+      if (k.length > blockSize) k = fn(k);
+      const kPadded = new Uint8Array(blockSize);
+      kPadded.set(k);
+      const oKeyPad = new Uint8Array(blockSize);
+      const iKeyPad = new Uint8Array(blockSize);
+      for (let i = 0; i < blockSize; i++) {
+        oKeyPad[i] = kPadded[i] ^ 0x5c;
+        iKeyPad[i] = kPadded[i] ^ 0x36;
+      }
+      const inner = new Uint8Array(blockSize + dataBytes.length);
+      inner.set(iKeyPad);
+      inner.set(dataBytes, blockSize);
+      const innerHash = fn(inner);
+
+      const outer = new Uint8Array(blockSize + innerHash.length);
+      outer.set(oKeyPad);
+      outer.set(innerHash, blockSize);
+      return bytesToHex(fn(outer));
+    }
+
+    // --- АВТООПРЕДЕЛЕНИЕ КОДИРОВКИ ---
+    function autoDetectAndDecode(rawText) {
+      const clean = rawText.trim();
+      if (!clean) throw new Error("Пустой текст для автоопределения.");
+
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 1 && parts.every(p => p.length === 3 && /^[0-7]{3}$/.test(p))) {
+        try {
+          return { text: fromBase8(clean, true), format: "Base8 / Octal" };
+        } catch (e) {}
+      }
+
+      if (clean.length >= 4 && clean.length % 4 === 0 && /^[0-3]+$/.test(clean)) {
+        try {
+          return { text: fromBase4(clean, true), format: "Base4" };
+        } catch (e) {}
+      }
+
+      if (clean.length >= 2 && clean.length % 2 === 0 && /^[0-9a-fA-F]+$/.test(clean)) {
+        try {
+          return { text: fromBase16(clean, true), format: "Base16 / Hex" };
+        } catch (e) {}
+      }
+
+      if (clean.includes("%")) {
+        try {
+          const decoded = decodeURIComponent(clean);
+          if (decoded !== clean) return { text: decoded, format: "URL Encode" };
+        } catch (e) {}
+      }
+
+      if (clean.length >= 8 && clean.length % 8 === 0 && /^[A-Za-z2-7=]+$/.test(clean)) {
+        try {
+          return { text: fromBase32(clean, true), format: "Base32" };
+        } catch (e) {}
+      }
+
+      if (clean.length >= 4 && clean.length % 4 === 0 && /^[A-Za-z0-9+/=]+$/.test(clean)) {
+        try {
+          return { text: fromBase64(clean, true), format: "Base64" };
+        } catch (e) {}
+      }
+
+      try {
+        return { text: fromBase85(clean, true), format: "Base85" };
+      } catch (e) {}
+
+      throw new Error("Не удалось автоматически распознать формат кодировки.");
+    }
+
+    // --- СОСТОЯНИЕ И КАСТОМНЫЙ СЕЛЕКТ ---
+    let currentState = {
+      algo: "base64",
+      category: "nokey",   // smart | nokey | withkey
+      requiresKey: false,
+      modeSupport: "both", // both | enc-only | dec-only
+      direction: "enc"     // enc | dec
+    };
+
+    const customSelect = document.getElementById("customSelect");
+    const customSelectTrigger = document.getElementById("customSelectTrigger");
+    const selectedAlgoTitle = document.getElementById("selectedAlgoTitle");
+    const selectedModePill = document.getElementById("selectedModePill");
+    const dirEncBtn = document.getElementById("dirEncBtn");
+    const dirDecBtn = document.getElementById("dirDecBtn");
+    const keyFieldGroup = document.getElementById("keyFieldGroup");
+    const outputStepNum = document.getElementById("outputStepNum");
+
+    const inputText = document.getElementById("inputText");
+    const keyInput = document.getElementById("keyInput");
+    const outputText = document.getElementById("outputText");
+    const inputCounter = document.getElementById("inputCounter");
+    const outputCounter = document.getElementById("outputCounter");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(msg, type = "info") {
+      toastEl.textContent = msg;
+      toastEl.className = `toast ${type} show`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2600);
+    }
+
+    function updateDirectionUI() {
+      const support = currentState.modeSupport;
+      if (support === "enc-only") {
+        currentState.direction = "enc";
+        dirEncBtn.disabled = false;
+        dirDecBtn.disabled = true;
+      } else if (support === "dec-only") {
+        currentState.direction = "dec";
+        dirEncBtn.disabled = true;
+        dirDecBtn.disabled = false;
+      } else {
+        dirEncBtn.disabled = false;
+        dirDecBtn.disabled = false;
+      }
+
+      dirEncBtn.classList.toggle("active", currentState.direction === "enc");
+      dirDecBtn.classList.toggle("active", currentState.direction === "dec");
+    }
+
+    function updateKeyVisibility() {
+      if (currentState.requiresKey) {
+        keyFieldGroup.classList.remove("key-group-hidden");
+        keyFieldGroup.classList.add("key-group-visible");
+        outputStepNum.textContent = "4";
+      } else {
+        keyFieldGroup.classList.add("key-group-hidden");
+        keyFieldGroup.classList.remove("key-group-visible");
+        outputStepNum.textContent = "3";
+      }
+    }
+
+    function selectOption(optEl) {
+      document.querySelectorAll(".dropdown-option").forEach(el => el.classList.remove("selected"));
+      optEl.classList.add("selected");
+
+      currentState.algo = optEl.dataset.algo;
+      currentState.category = optEl.dataset.category;
+      currentState.requiresKey = optEl.dataset.key === "true";
+      currentState.modeSupport = optEl.dataset.mode;
+
+      selectedAlgoTitle.textContent = optEl.dataset.label;
+
+      selectedModePill.className = "mode-pill " + currentState.category;
+      if (currentState.category === "smart") {
+        selectedModePill.textContent = "Умный режим";
+      } else if (currentState.category === "withkey") {
+        selectedModePill.textContent = "С ключом";
+      } else {
+        selectedModePill.textContent = "Без ключа";
+      }
+
+      updateDirectionUI();
+      updateKeyVisibility();
+      closeDropdown();
+    }
+
+    function toggleDropdown() {
+      const isOpen = customSelect.classList.toggle("open");
+      customSelectTrigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    }
+
+    function closeDropdown() {
+      customSelect.classList.remove("open");
+      customSelectTrigger.setAttribute("aria-expanded", "false");
+    }
+
+    customSelectTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleDropdown();
+    });
+
+    document.querySelectorAll(".dropdown-option").forEach(opt => {
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectOption(opt);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!customSelect.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    dirEncBtn.addEventListener("click", () => {
+      if (dirEncBtn.disabled) return;
+      currentState.direction = "enc";
+      updateDirectionUI();
+    });
+
+    dirDecBtn.addEventListener("click", () => {
+      if (dirDecBtn.disabled) return;
+      currentState.direction = "dec";
+      updateDirectionUI();
+    });
+
+    function updateCounters() {
+      const inVal = inputText.value;
+      const inBytes = strToBytes(inVal).length;
+      inputCounter.textContent = `${inVal.length} симв. | ${inBytes} Б`;
+      outputCounter.textContent = `${outputText.value.length} симв.`;
+    }
+
+    inputText.addEventListener("input", updateCounters);
+
+    async function handleConvert() {
+      const raw = inputText.value;
+      if (!raw) {
+        showToast("Введите исходный текст!", "error");
+        inputText.focus();
+        return;
+      }
+
+      const { algo, direction, requiresKey } = currentState;
+      const key = requiresKey ? keyInput.value : "";
+      const dataBytes = strToBytes(raw);
+      const keyBytes = key ? strToBytes(key) : new Uint8Array(0);
+
+      try {
+        let result = "";
+        let customNotice = null;
+
+        if (algo === "auto") {
+          const detected = autoDetectAndDecode(raw);
+          result = detected.text;
+          customNotice = `Распознан формат: ${detected.format}`;
+        } else if (algo === "base4") {
+          result = direction === "enc" ? toBase4(dataBytes) : fromBase4(raw);
+        } else if (algo === "base8") {
+          result = direction === "enc" ? toBase8(dataBytes) : fromBase8(raw);
+        } else if (algo === "base16") {
+          result = direction === "enc" ? toBase16(dataBytes) : fromBase16(raw);
+        } else if (algo === "base32") {
+          result = direction === "enc" ? toBase32(dataBytes) : fromBase32(raw);
+        } else if (algo === "base64") {
+          result = direction === "enc" ? toBase64(dataBytes) : fromBase64(raw);
+        } else if (algo === "base85") {
+          result = direction === "enc" ? toBase85(dataBytes) : fromBase85(raw);
+        } else if (algo === "url") {
+          result = direction === "enc" ? encodeURIComponent(raw) : decodeURIComponent(raw);
+        } else if (algo === "aes256") {
+          result = direction === "enc" ? aes256Encrypt(dataBytes, keyBytes) : aes256Decrypt(raw, keyBytes);
+        } else if (algo === "chacha20") {
+          result = direction === "enc" ? chacha20Encrypt(dataBytes, keyBytes) : chacha20Decrypt(raw, keyBytes);
+        } else if (algo === "xtea") {
+          result = direction === "enc" ? xteaEncrypt(dataBytes, keyBytes) : xteaDecrypt(raw, keyBytes);
+        } else if (algo === "xor") {
+          if (direction === "enc") {
+            result = toBase64(xorBytes(dataBytes, keyBytes));
+          } else {
+            result = bytesToStr(xorBytes(base64ToBytes(raw), keyBytes), false);
+          }
+        } else if (algo === "rc4") {
+          if (direction === "enc") {
+            result = toBase64(rc4Crypt(dataBytes, keyBytes));
+          } else {
+            result = bytesToStr(rc4Crypt(base64ToBytes(raw), keyBytes), false);
+          }
+        } else if (algo === "vigenere") {
+          result = direction === "enc" ? vigenereByteEncode(dataBytes, keyBytes) : vigenereByteDecode(raw, keyBytes);
+        } else {
+          // Хеширование (MD5, SHA-*, BLAKE2*) с ключом или без
+          result = await computeHashOrHmac(algo, dataBytes, keyBytes, requiresKey);
+        }
+
+        outputText.value = result;
+        updateCounters();
+        if (customNotice) {
+          showToast(customNotice, "info");
+        } else {
+          showToast("Готово!", "success");
+        }
+      } catch (err) {
+        showToast(err.message || "Ошибка преобразования", "error");
+      }
+    }
+
+    async function handleCopy() {
+      const res = outputText.value;
+      if (!res) {
+        showToast("Нечего копировать!", "error");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(res);
+        showToast("Скопировано в буфер обмена!", "success");
+      } catch (e) {
+        outputText.select();
+        document.execCommand("copy");
+        showToast("Скопировано в буфер обмена!", "success");
+      }
+    }
+
+    document.getElementById("convertBtn").addEventListener("click", handleConvert);
+    document.getElementById("copyBtn").addEventListener("click", handleCopy);
+
+    document.getElementById("pasteBtn").addEventListener("click", async () => {
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (clip) {
+          inputText.value = clip;
+          updateCounters();
+          showToast("Вставлено из буфера обмена", "info");
+        } else {
+          showToast("Буфер обмена пуст", "error");
+        }
+      } catch (e) {
+        showToast("Разрешите доступ к буферу или вставьте вручную", "error");
+        inputText.focus();
+      }
+    });
+
+    document.getElementById("swapBtn").addEventListener("click", () => {
+      const res = outputText.value;
+      if (!res) {
+        showToast("Нет результата для переноса!", "error");
+        return;
+      }
+      const prevIn = inputText.value;
+      inputText.value = res;
+      outputText.value = prevIn;
+      updateCounters();
+
+      // Если алгоритм поддерживает оба направления — переключаем Кодировать <-> Декодировать
+      if (currentState.modeSupport === "both") {
+        currentState.direction = currentState.direction === "enc" ? "dec" : "enc";
+        updateDirectionUI();
+      }
+      showToast("Поля поменялись местами", "info");
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      inputText.value = "";
+      keyInput.value = "";
+      outputText.value = "";
+      updateCounters();
+      showToast("Поля очищены", "info");
+    });
+
+    // Горячая клавиша 'y' и закрытие меню по Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDropdown();
+        return;
+      }
+      const tag = document.activeElement ? document.activeElement.tagName : "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA") {
+        if (e.key === "y" || e.key === "Y") {
+          e.preventDefault();
+          handleCopy();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
