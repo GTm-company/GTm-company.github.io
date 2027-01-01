@@ -281,6 +281,42 @@ body {
     85% { left: 120%; }
 }
 
+/* === НЕОНОВАЯ КНОПКА .btn-neon === */
+
+.btn-neon {
+    background: rgba(20, 8, 5, 0.6);
+    border: 1px solid #ff6a2a;
+    box-shadow: 
+        0 0 8px rgba(255, 106, 42, 0.4),
+        0 0 20px rgba(255, 106, 42, 0.15),
+        inset 0 0 12px rgba(255, 106, 42, 0.08);
+    color: #ffd6b8;
+}
+
+.btn-neon:hover {
+    border-color: #ff944d;
+    box-shadow: 
+        0 0 12px rgba(255, 148, 77, 0.6),
+        0 0 30px rgba(255, 106, 42, 0.3),
+        inset 0 0 18px rgba(255, 148, 77, 0.12);
+    color: #fff;
+    filter: none;
+}
+
+.btn-neon::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 160, 80, 0.12), transparent);
+    transform: skewX(-20deg);
+    animation: btnGameShine 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+
 
 /* Цвета кнопок с эффектом матового стекла */
 .btn-youtube {
