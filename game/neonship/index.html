@@ -317,32 +317,41 @@
       updatePauseBtn();
     }
   });
-
-  // ===================== КНОПКИ =====================
-  function togglePause() {
+ 
+ // ===================== КНОПКИ =====================
+function togglePause() {
     if (state.mode === 'gameover') return;
     state.paused = !state.paused;
     updatePauseBtn();
     if (!state.paused) last = performance.now();
-  }
-  function updatePauseBtn() {
-    pauseBtn.textContent = state.paused ? '▶' : '❚❚';
-  }
-  pauseBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    unlockAudio();
-    togglePause();
-  });
-  fsBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    unlockAudio();
-    const el = document.documentElement;
-    if (!document.fullscreenElement) {
-      (el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen || (() => {})).call(el);
-    } else {
-      (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
-    }
-  });
+}
+
+function updatePauseBtn() {
+    // Защита от null, если кнопка закомментирована в HTML
+    if (pauseBtn) pauseBtn.textContent = state.paused ? '▶' : '❚❚';
+}
+
+// Привязываем события только если элементы существуют в DOM
+if (pauseBtn) {
+    pauseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unlockAudio();
+        togglePause();
+    });
+}
+
+if (fsBtn) {
+    fsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unlockAudio();
+        const el = document.documentElement;
+        if (!document.fullscreenElement) {
+            (el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen || (() => {})).call(el);
+        } else {
+            (document.exitFullscreen || document.webkitExitFullscreen || (() => {})).call(document);
+        }
+    });
+}
 
   // ===================== СПАВН =====================
   function spawnAsteroid() {
