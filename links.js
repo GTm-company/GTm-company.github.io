@@ -4,7 +4,7 @@ window.SITE_LINKS = {
     gall: "https://gtm-company.github.io/Gall",
     coall: "https://gtm-company.github.io/Coall",
     coall_net: "https://gtm-company.github.io/Coall/net",
-    projects: "https://gtm-company.github.io/test",
+    game: "https://gtm-company.github.io/game",
 
     
     // Ссылки для раздела Gold_Naget (/Gall)
