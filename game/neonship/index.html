@@ -129,8 +129,8 @@
   <span>РЕКОРД: <span id="best">0</span></span>
 </div>
 <div id="topRight">
-  <!--<button class="iconBtn" id="pauseBtn" title="Пауза">❚❚</button> -->
-  <button class="iconBtn" id="fsBtn" title="Полный экран">⛶</button>
+  <!--<button class="iconBtn" id="pauseBtn" title="Пауза">❚❚</button> 
+  <button class="iconBtn" id="fsBtn" title="Полный экран">⛶</button> -->
 </div>
 <div id="hint">Мышь · ← → · A D · Тач</div>
 
@@ -413,7 +413,7 @@
     spawnParticles(player.x, player.y, '#0ff', 35);
     if (state.score > state.best) {
       state.best = state.score;
-      localStorage.setItem('neonDodgeBest', state.best);
+      localStorage.setItem('neonShipBest', state.best);
       bestEl.textContent = state.best;
     }
   }
