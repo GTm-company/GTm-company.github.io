@@ -6,6 +6,7 @@ window.SITE_LINKS = {
     coall_net: "https://gtm-company.github.io/Coall/net",
     game: "https://gtm-company.github.io/game",
     neonship: "https://gtm-company.github.io/game/neonship",
+    dere: "https://gtm-company.github.io/game/dere",
 
     
     // Ссылки для раздела Gold_Naget (/Gall)
