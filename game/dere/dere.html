@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДЕРЕ//ТЕСТ — какая ты дере? · 26 типажей любви</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💖%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Rubik:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#140e24; --bg2:#1a1230; --surface:#221839; --surface2:#2b1f4a; --line:#3c2c66;
+  --ink:#f6eefb; --muted:#b9a8d6; --dim:#8d7cb0;
+  --pink:#ff5c9e; --magenta:#ff2e88; --violet:#8b5cf6; --cyan:#38d6f5;
+  --amber:#ffb020; --lime:#a3e635; --red:#ff3b5c; --green:#3ddc97;
+  --disp:'Unbounded',system-ui,sans-serif; --body:'Rubik',system-ui,sans-serif; --jp:'M PLUS Rounded 1c','Rubik',sans-serif;
+  --nav-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(180deg,#140e24 0%,#170f2c 40%,#130d26 100%);
+  color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.55;
+  overflow-x:hidden; min-height:100vh;
+}
+body.no-scroll{overflow:hidden}
+[hidden]{display:none!important}
+::selection{background:var(--magenta);color:#fff}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#1a1230}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--pink),var(--violet));border-radius:8px;border:3px solid #1a1230}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--magenta),var(--cyan))}
+*{scrollbar-width:thin;scrollbar-color:var(--pink) #1a1230}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+.jp{font-family:var(--jp)}
+
+/* ---------- фон ---------- */
+.aurora{position:fixed;inset:-15%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(640px 520px at 14% 18%,rgba(255,46,136,.20),transparent 65%),
+    radial-gradient(720px 600px at 86% 12%,rgba(139,92,246,.22),transparent 65%),
+    radial-gradient(820px 700px at 72% 88%,rgba(56,214,245,.13),transparent 65%),
+    radial-gradient(560px 520px at 22% 82%,rgba(255,176,32,.12),transparent 65%);
+  animation:auroraDrift 26s ease-in-out infinite alternate;
+}
+@keyframes auroraDrift{
+  0%{transform:translate(0,0) rotate(0deg);filter:hue-rotate(0deg)}
+  100%{transform:translate(3%,2%) rotate(2deg);filter:hue-rotate(18deg)}
+}
+#fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+main{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{scroll-margin-top:calc(var(--nav-h) + 20px)}
+
+/* ---------- навигация ---------- */
+#nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;
+  background:rgba(20,14,36,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(139,92,246,.28)}
+#nav .wrap{height:100%;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:900;font-size:17px;letter-spacing:.5px;white-space:nowrap}
+.logo .heart{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:16px;
+  background:linear-gradient(135deg,var(--magenta),var(--violet));box-shadow:0 0 18px rgba(255,46,136,.5)}
+.logo em{font-style:normal;color:var(--pink)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nl{position:relative;padding:8px 13px;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted);transition:.2s}
+.nl:hover{color:var(--ink);background:rgba(139,92,246,.14)}
+.nl.active{color:var(--ink)}
+.nl.active::after{content:'';position:absolute;left:13px;right:13px;bottom:2px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--pink),var(--violet))}
+.nav-right{display:flex;align-items:center;gap:10px}
+#navCol{font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--amber);white-space:nowrap;transition:transform .2s}
+#navCol.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
+#sndBtn{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:.2s;white-space:nowrap}
+#sndBtn:hover{border-color:var(--pink);box-shadow:0 0 14px rgba(255,92,158,.3)}
+#sndBtn.off{color:var(--dim)}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--disp);font-weight:700;
+  font-size:15px;padding:15px 26px;border-radius:14px;color:#fff;transition:.2s;position:relative;
+  background:linear-gradient(120deg,var(--magenta),var(--violet) 70%,var(--cyan) 130%);
+  box-shadow:0 6px 26px rgba(255,46,136,.38),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,46,136,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:active{transform:scale(.97)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:13px 20px;border-radius:14px;
+  border:1px solid var(--line);background:rgba(43,31,74,.55);color:var(--ink);transition:.2s}
+.btn-ghost:hover{border-color:var(--cyan);box-shadow:0 0 16px rgba(56,214,245,.25);transform:translateY(-2px)}
+.btn-sm{padding:9px 15px;font-size:13px;border-radius:11px}
+
+/* ---------- герой ---------- */
+#test{position:relative;padding-top:calc(var(--nav-h) + 46px);padding-bottom:64px}
+#test::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(700px 420px at 30% 20%,rgba(255,92,158,.10),transparent 70%)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:2.5px;
+  color:var(--cyan);text-transform:uppercase;margin-bottom:18px}
+.kicker::before{content:'';width:26px;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(2.4rem,5.6vw,4.3rem);line-height:1.06;letter-spacing:-.5px}
+h1 .grad{background:linear-gradient(100deg,var(--pink) 5%,var(--amber) 45%,var(--violet) 90%);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradShift 5s ease-in-out infinite alternate}
+@keyframes gradShift{to{background-position:100% 0}}
+.hero-jp{position:absolute;top:-26px;right:8px;font-family:var(--jp);font-weight:800;font-size:15px;color:var(--pink);
+  border:1px solid rgba(255,92,158,.45);padding:7px 13px;border-radius:999px;background:rgba(255,46,136,.10);
+  transform:rotate(6deg);box-shadow:0 0 20px rgba(255,46,136,.25);animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{50%{transform:rotate(6deg) translateY(-7px)}}
+.hero-sub{margin:20px 0 26px;color:var(--muted);font-size:17px;max-width:520px}
+.hero-sub b{color:var(--ink)}
+.mode-row{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.mode-btn{flex:1;min-width:200px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface);transition:.2s;position:relative}
+.mode-btn b{display:block;font-family:var(--disp);font-size:14px;font-weight:700;margin-bottom:3px}
+.mode-btn span{font-size:12.5px;color:var(--muted)}
+.mode-btn:hover{border-color:var(--violet)}
+.mode-btn.sel{border-color:var(--pink);background:linear-gradient(135deg,rgba(255,46,136,.16),rgba(139,92,246,.14));
+  box-shadow:0 0 20px rgba(255,46,136,.25)}
+.mode-btn.sel::after{content:'✓';position:absolute;top:10px;right:12px;color:var(--pink);font-weight:700}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--disp);font-weight:900;font-size:26px;
+  background:linear-gradient(120deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12px;color:var(--dim);letter-spacing:.6px;text-transform:uppercase}
+#lastChip{margin-top:22px;display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;
+  padding:9px 15px;border-radius:999px;border:1px dashed rgba(255,176,32,.5);color:var(--amber);
+  background:rgba(255,176,32,.07);transition:.2s}
+#lastChip:hover{box-shadow:0 0 16px rgba(255,176,32,.3)}
+
+/* карта судьбы */
+.fate-zone{display:flex;flex-direction:column;align-items:center;gap:12px}
+.fate-card{width:min(330px,100%);aspect-ratio:3/3.9;border-radius:24px;position:relative;cursor:pointer;
+  background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px;text-align:center;
+  transition:box-shadow .3s;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 40px color-mix(in srgb,var(--tc,#ff5c9e) 22%,transparent);
+  overflow:hidden;perspective:800px}
+.fate-card::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(300px 240px at 50% 22%,color-mix(in srgb,var(--tc,#ff5c9e) 26%,transparent),transparent 70%);pointer-events:none}
+.fate-card::after{content:'';position:absolute;inset:10px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--tc,#ff5c9e) 45%,transparent);pointer-events:none}
+.fate-card:hover{box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 60px color-mix(in srgb,var(--tc,#ff5c9e) 40%,transparent)}
+.fate-inner{display:flex;flex-direction:column;align-items:center;gap:10px;animation:none}
+.fate-card.flip .fate-inner{animation:cardSwap .48s ease}
+@keyframes cardSwap{0%{transform:rotateY(0);opacity:1}50%{transform:rotateY(88deg);opacity:.2}100%{transform:rotateY(0);opacity:1}}
+.fate-emoji{font-size:74px;filter:drop-shadow(0 6px 22px color-mix(in srgb,var(--tc,#ff5c9e) 60%,transparent))}
+.fate-jp{font-family:var(--jp);font-weight:800;font-size:19px;color:var(--tc,#ff5c9e)}
+.fate-name{font-family:var(--disp);font-weight:900;font-size:25px}
+.fate-fam{font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.fate-rar{font-size:13px;letter-spacing:2px}
+.fate-hint{font-size:12px;color:var(--dim)}
+
+/* ---------- квиз ---------- */
+#screen-quiz{max-width:880px;margin:0 auto;position:relative}
+.quiz-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.q-scene{flex:1;text-align:center;min-width:180px}
+.q-scene span{display:block;font-size:11.5px;font-weight:700;letter-spacing:2.5px;color:var(--cyan)}
+.q-scene b{font-family:var(--disp);font-size:17px;font-weight:700}
+.q-progress{display:flex;gap:5px;margin-bottom:22px}
+.q-progress i{flex:1;height:8px;border-radius:5px;background:var(--surface2);border:1px solid var(--line);transition:.3s}
+.q-progress i.done{background:linear-gradient(90deg,var(--pink),var(--violet));border-color:transparent}
+.q-progress i.cur{border-color:var(--pink);animation:segPulse 1.4s ease-in-out infinite}
+@keyframes segPulse{50%{box-shadow:0 0 12px rgba(255,92,158,.7)}}
+.q-card{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:22px;
+  padding:30px 30px 26px;position:relative;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--qc,#ff5c9e),transparent 80%)}
+.q-card.in-l{animation:slideL .28s ease both}
+.q-card.in-r{animation:slideR .28s ease both}
+@keyframes slideL{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.q-mood{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:38px;margin-bottom:16px;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--qc,#ff5c9e) 40%,transparent),rgba(0,0,0,.25));
+  border:1px solid color-mix(in srgb,var(--qc,#ff5c9e) 55%,transparent);
+  box-shadow:0 0 30px color-mix(in srgb,var(--qc,#ff5c9e) 35%,transparent)}
+.q-text{font-size:clamp(1.1rem,2.4vw,1.42rem);font-weight:500;line-height:1.45;margin-bottom:22px}
+.q-answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:15px 16px;border-radius:15px;
+  border:1px solid var(--line);background:rgba(20,14,36,.55);font-size:14.5px;line-height:1.45;transition:.18s;position:relative}
+.choice .key{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  border:1px solid var(--line);color:var(--dim);background:var(--surface);transition:.18s;margin-top:1px}
+.choice:hover{border-color:var(--pink);background:rgba(255,46,136,.09);transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(255,46,136,.18)}
+.choice:hover .key{background:var(--pink);color:#fff;border-color:var(--pink)}
+.choice.picked{border-color:var(--pink);background:linear-gradient(135deg,rgba(255,46,136,.24),rgba(139,92,246,.2));
+  box-shadow:0 0 26px rgba(255,46,136,.45);animation:pickPop .35s ease}
+.choice.picked .key{background:var(--pink);color:#fff;border-color:var(--pink)}
+@keyframes pickPop{40%{transform:scale(1.03)}}
+.q-foot{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.aura{display:flex;align-items:center;gap:9px;flex-wrap:wrap;flex:1;min-width:220px}
+.aura-label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+.aura-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--tc) 55%,transparent);background:color-mix(in srgb,var(--tc) 13%,transparent);
+  color:var(--ink);animation:chipIn .35s ease}
+.aura-chip b{color:var(--tc)}
+@keyframes chipIn{from{transform:scale(.6);opacity:0}}
+.aura-none{font-size:13px;color:var(--dim);font-style:italic}
+.kbd-hint{font-size:11.5px;color:var(--dim);width:100%;text-align:right}
+
+/* ---------- результат ---------- */
+#screen-result{position:relative}
+.res-meta{text-align:center;font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--cyan);margin-bottom:22px;text-transform:uppercase}
+.res-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:start}
+.res-card{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));
+  border-radius:24px;padding:36px 30px;text-align:center;position:relative;overflow:hidden;
+  box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 60px color-mix(in srgb,var(--tc) 22%,transparent);
+  animation:resPop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes resPop{from{transform:scale(.86);opacity:0}}
+.res-card::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(360px 300px at 50% 12%,color-mix(in srgb,var(--tc) 26%,transparent),transparent 70%)}
+.res-stamp{position:absolute;top:20px;right:-34px;transform:rotate(35deg);font-family:var(--disp);font-size:10.5px;font-weight:700;
+  letter-spacing:2px;color:var(--green);border:1.5px solid var(--green);padding:5px 40px;opacity:.85}
+.res-you{font-size:13px;font-weight:700;letter-spacing:4px;color:var(--muted);margin-bottom:8px}
+.res-emoji{font-size:88px;line-height:1.15;filter:drop-shadow(0 8px 30px color-mix(in srgb,var(--tc) 65%,transparent));
+  animation:floaty 4s ease-in-out infinite}
+.res-jp{font-family:var(--jp);font-weight:800;font-size:22px;color:var(--tc);margin-top:4px}
+.res-name{font-family:var(--disp);font-weight:900;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.1;margin:6px 0 12px;
+  background:linear-gradient(110deg,var(--tc),var(--tc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.res-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(20,14,36,.5)}
+.chip.rar{letter-spacing:1px}
+.chip.new{background:linear-gradient(120deg,var(--amber),#ff7ab8);color:#241505;border:none;animation:bump .6s .4s both}
+.res-quote{font-style:italic;color:var(--muted);font-size:15.5px;border-left:3px solid var(--tc);padding:6px 0 6px 16px;
+  text-align:left;margin:0 auto 18px;max-width:400px}
+.res-traits{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.trait{font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--tc) 50%,transparent);background:color-mix(in srgb,var(--tc) 12%,transparent)}
+.res-match{font-family:var(--disp);font-weight:900;font-size:19px;margin-bottom:20px}
+.res-match b{font-size:34px;color:var(--tc)}
+.res-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.res-side{display:flex;flex-direction:column;gap:16px}
+.panel{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:20px;padding:22px;
+  animation:fadeUp .6s ease both}
+.panel:nth-child(2){animation-delay:.12s}.panel:nth-child(3){animation-delay:.22s}.panel:nth-child(4){animation-delay:.3s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}}
+.panel h4{font-family:var(--disp);font-size:13.5px;font-weight:700;letter-spacing:1px;margin-bottom:14px;color:var(--ink);
+  display:flex;align-items:center;gap:8px}
+.panel h4::before{content:'';width:8px;height:8px;border-radius:3px;background:linear-gradient(135deg,var(--pink),var(--violet))}
+.bar-row{margin-bottom:12px}
+.bar-row .bl{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:5px}
+.bar-row .bl span{color:var(--muted);font-weight:500;font-size:12px}
+.bar-track{height:11px;border-radius:6px;background:rgba(20,14,36,.7);border:1px solid var(--line);overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--bc,#ff5c9e),color-mix(in srgb,var(--bc,#ff5c9e) 55%,#fff));
+  width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px color-mix(in srgb,var(--bc,#ff5c9e) 60%,transparent)}
+.mix-note{font-size:13px;color:var(--muted);margin-top:6px}
+.radar-box{display:flex;justify-content:center}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{text-align:left;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(20,14,36,.5);
+  font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim);transition:.2s}
+.pair b{display:block;font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:5px;font-weight:600}
+.pair.good:hover{border-color:var(--green);box-shadow:0 0 16px rgba(61,220,151,.25)}
+.pair.bad:hover{border-color:var(--red);box-shadow:0 0 16px rgba(255,59,92,.25)}
+.col-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.col-line .bar-track{flex:1;min-width:120px}
+.col-line b{font-family:var(--disp);color:var(--amber)}
+.res-back{display:block;margin:26px auto 0;font-size:13px;color:var(--dim)}
+.res-back:hover{color:var(--pink)}
+
+/* ---------- бегущая строка ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(26,18,48,.6);
+  overflow:hidden;padding:15px 0;position:relative;z-index:2}
+.mq-track{display:flex;width:max-content;animation:mq 46s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq-item{font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:1px;padding:0 8px;white-space:nowrap;transition:.2s}
+.mq-item:hover{text-shadow:0 0 16px currentColor;transform:scale(1.08)}
+.mq-heart{color:var(--dim);padding:0 10px;font-size:11px}
+
+/* ---------- секции ---------- */
+.sec{padding:72px 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{font-family:var(--disp);font-weight:900;font-size:clamp(1.7rem,3.6vw,2.5rem)}
+.sec-jp{font-family:var(--jp);font-weight:800;font-size:13px;color:var(--violet);border:1px solid rgba(139,92,246,.4);
+  padding:5px 12px;border-radius:999px;background:rgba(139,92,246,.09);margin-bottom:8px}
+.sec-sub{color:var(--muted);font-size:14.5px;max-width:640px;margin-top:8px;width:100%}
+#collection::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 380px at 80% 10%,rgba(139,92,246,.10),transparent 70%)}
+#encyclopedia::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(640px 380px at 15% 15%,rgba(56,214,245,.08),transparent 70%)}
+
+/* коллекция */
+.col-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.col-count{font-family:var(--disp);font-weight:700;font-size:15px}
+.col-count b{color:var(--amber);font-size:22px}
+.col-bar{flex:1;min-width:160px;height:12px;border-radius:7px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.col-bar i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--amber),var(--pink),var(--violet));
+  transition:width .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(255,176,32,.5)}
+#colReset{font-size:12.5px;font-weight:600;color:var(--dim);padding:8px 14px;border-radius:10px;border:1px solid var(--line);transition:.2s}
+#colReset:hover{color:var(--red);border-color:var(--red)}
+#colReset.arm{color:#fff;background:var(--red);border-color:var(--red);animation:bump .4s}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:13px}
+.c-card{border-radius:17px;padding:20px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  border:1px solid var(--line);background:linear-gradient(165deg,var(--surface2),var(--surface));transition:.2s;position:relative;overflow:hidden}
+.c-card.open{border-color:color-mix(in srgb,var(--tc) 50%,var(--line))}
+.c-card.open::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(140px 110px at 50% 0%,color-mix(in srgb,var(--tc) 24%,transparent),transparent 75%)}
+.c-card.open:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 26px color-mix(in srgb,var(--tc) 30%,transparent)}
+.c-emoji{font-size:40px;filter:drop-shadow(0 4px 14px color-mix(in srgb,var(--tc) 55%,transparent))}
+.c-card b{font-family:var(--disp);font-size:13.5px;font-weight:700}
+.c-card .jp{font-size:12px;color:var(--tc)}
+.c-n{font-size:11px;font-weight:700;color:var(--amber);border:1px solid rgba(255,176,32,.4);padding:2px 9px;border-radius:999px;background:rgba(255,176,32,.08)}
+.c-card.locked{border-style:dashed;opacity:.65}
+.c-card.locked:hover{opacity:.9}
+.c-q{font-family:var(--disp);font-size:38px;font-weight:900;color:var(--dim)}
+.c-card.locked b{color:var(--dim);letter-spacing:3px}
+.c-hint{font-size:11px;color:var(--dim);letter-spacing:2px}
+.c-card.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* энциклопедия */
+.e-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.search-box{flex:1;min-width:220px;position:relative}
+.search-box input{width:100%;padding:13px 42px 13px 42px;border-radius:14px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-family:inherit;font-size:14.5px;transition:.2s}
+.search-box input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 18px rgba(56,214,245,.25)}
+.search-box input::placeholder{color:var(--dim)}
+.search-box .s-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+#eClear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;color:var(--dim);font-size:14px}
+#eClear:hover{color:var(--ink);background:var(--surface2)}
+#rarSel{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.fam-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.fam-chip{font-size:12.5px;font-weight:700;padding:8px 15px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--muted);transition:.2s}
+.fam-chip:hover{color:var(--ink);border-color:var(--fc,var(--pink))}
+.fam-chip.on{color:#fff;background:color-mix(in srgb,var(--fc,var(--pink)) 30%,var(--surface));border-color:var(--fc,var(--pink));
+  box-shadow:0 0 14px color-mix(in srgb,var(--fc,var(--pink)) 35%,transparent)}
+#eCount{font-size:13px;color:var(--dim);margin-bottom:14px}
+#eCount b{color:var(--cyan)}
+.e-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}
+.e-card{border-radius:19px;padding:20px;border:1px solid var(--line);background:linear-gradient(165deg,var(--surface2),var(--surface));
+  cursor:pointer;transition:.2s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:11px;text-align:left}
+.e-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--tc),var(--tc2))}
+.e-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--tc) 55%,var(--line));
+  box-shadow:0 14px 36px rgba(0,0,0,.45),0 0 26px color-mix(in srgb,var(--tc) 22%,transparent)}
+.e-top{display:flex;align-items:center;gap:12px}
+.e-emoji{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:27px;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tc) 34%,transparent),rgba(0,0,0,.25));
+  border:1px solid color-mix(in srgb,var(--tc) 45%,transparent)}
+.e-top h3{font-family:var(--disp);font-size:16.5px;font-weight:700;line-height:1.2}
+.e-top .jp{font-size:12.5px;color:var(--tc)}
+.e-rar{margin-left:auto;font-size:12px;letter-spacing:1.5px;flex:none}
+.e-card p{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.e-traits{display:flex;gap:6px;flex-wrap:wrap}
+.e-traits span{font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--tc) 40%,transparent);color:var(--muted)}
+.e-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.e-fam{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+.e-more{font-size:12.5px;font-weight:700;color:var(--tc)}
+#eEmpty{text-align:center;padding:50px 20px;color:var(--muted)}
+#eEmpty .big{font-size:44px;margin-bottom:12px}
+
+/* ---------- модалка ---------- */
+#modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px}
+.m-scrim{position:absolute;inset:0;background:rgba(12,8,24,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}}
+.m-box{position:relative;width:min(620px,100%);max-height:88vh;overflow-y:auto;border-radius:22px;
+  background:linear-gradient(170deg,var(--surface2),var(--bg2));border:1px solid var(--line);
+  box-shadow:0 30px 90px rgba(0,0,0,.6);animation:resPop .35s cubic-bezier(.2,1.3,.4,1)}
+.m-band{position:relative;padding:30px 26px 22px;text-align:center;overflow:hidden;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--tc) 26%,transparent),color-mix(in srgb,var(--tc2) 20%,transparent))}
+.m-band::before{content:'';position:absolute;inset:0;background:radial-gradient(280px 200px at 50% 0%,color-mix(in srgb,var(--tc) 30%,transparent),transparent 75%)}
+.m-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:11px;font-size:15px;z-index:2;
+  border:1px solid var(--line);background:rgba(20,14,36,.6);transition:.2s}
+.m-close:hover{border-color:var(--red);color:var(--red);transform:rotate(90deg)}
+.m-emoji{font-size:64px;position:relative;filter:drop-shadow(0 6px 24px color-mix(in srgb,var(--tc) 60%,transparent))}
+.m-jp{font-family:var(--jp);font-weight:800;font-size:17px;color:var(--tc);position:relative}
+.m-band h3{font-family:var(--disp);font-weight:900;font-size:29px;position:relative;margin:2px 0}
+.m-rom{font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);position:relative}
+.m-body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:17px}
+.m-body .chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip.own{color:var(--green);border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.08)}
+.m-desc{font-size:15px;color:var(--ink)}
+.m-quote{font-style:italic;color:var(--muted);border-left:3px solid;padding:5px 0 5px 15px;font-size:14.5px}
+.m-traits{display:flex;gap:7px;flex-wrap:wrap}
+.m-body h4{font-family:var(--disp);font-size:12.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.m-radar{display:flex;flex-direction:column;align-items:center}
+.m-radar h4{align-self:flex-start}
+.m-ex ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.m-ex li{font-size:14px;color:var(--muted);padding-left:20px;position:relative}
+.m-ex li::before{content:'♥';position:absolute;left:0;color:var(--pink);font-size:11px;top:3px}
+.m-pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-own{font-size:12.5px;color:var(--green);text-align:center}
+.m-own.dim{color:var(--dim)}
+.m-nav{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:15px}
+.m-nav button{font-size:13px;font-weight:600;color:var(--muted);padding:8px 13px;border-radius:10px;transition:.2s}
+.m-nav button:hover{color:var(--ink);background:var(--surface2)}
+
+/* ---------- тосты / вспышка ---------- */
+#toasts{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:9px;align-items:center;pointer-events:none;width:min(480px,92vw)}
+.toast{display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;font-size:14px;font-weight:600;
+  background:rgba(34,24,57,.94);border:1px solid var(--violet);box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 20px rgba(139,92,246,.3);
+  animation:toastIn .35s cubic-bezier(.2,1.3,.4,1);backdrop-filter:blur(8px);text-align:center}
+.toast.gold{border-color:var(--amber);box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 26px rgba(255,176,32,.45)}
+.toast.warn{border-color:var(--red)}
+.toast.out{animation:toastOut .3s ease both}
+@keyframes toastIn{from{transform:translateY(24px) scale(.9);opacity:0}}
+@keyframes toastOut{to{transform:translateY(14px);opacity:0}}
+#flash{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0}
+#flash.go{animation:flashFade .95s ease both}
+@keyframes flashFade{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+
+/* ---------- футер ---------- */
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:30px 0 36px;margin-top:20px;
+  background:rgba(20,14,36,.6)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+footer p{font-size:13px;color:var(--dim)}
+footer .jp{color:var(--pink)}
+footer a{font-size:13px;font-weight:600;color:var(--muted)}
+footer a:hover{color:var(--pink)}
+
+/* ---------- адаптив ---------- */
+@media (max-width:940px){
+  .hero{grid-template-columns:1fr;gap:34px}
+  .fate-zone{order:2}
+  .hero-jp{top:-14px;right:0}
+  .res-grid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .q-answers{grid-template-columns:1fr}
+  .q-card{padding:22px 18px}
+  .pairs,.m-pairs{grid-template-columns:1fr}
+  .stats{gap:18px}
+  .nl{padding:8px 9px;font-size:13px}
+  #sndBtn .snd-txt{display:none}
+  .logo{font-size:14px}
+  .logo .heart{width:28px;height:28px}
+  #nav .wrap{gap:10px;padding:0 14px}
+  .wrap{padding:0 16px}
+  .c-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+  .res-actions .btn,.res-actions .btn-ghost{flex:1;min-width:140px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:100px 20px;text-align:center">Для теста нужен включённый JavaScript 💔</p></noscript>
+
+<div class="aurora"></div>
+<canvas id="fx"></canvas>
+<div class="grain"></div>
+
+<header id="nav">
+  <div class="wrap">
+    <a class="logo" href="#test"><span class="heart">♥</span>ДЕРЕ<em>//</em>ТЕСТ</a>
+    <nav class="nav-links">
+      <a class="nl active" href="#test" data-sec="test">Тест</a>
+      <a class="nl" href="#collection" data-sec="collection">Коллекция</a>
+      <a class="nl" href="#encyclopedia" data-sec="encyclopedia">Энциклопедия</a>
+    </nav>
+    <div class="nav-right">
+      <span id="navCol" title="Собрано типажей">📔 0/26</span>
+      <button id="sndBtn" aria-label="Переключить звук"><span id="sndIco">🔊</span><span class="snd-txt" id="sndTxt">Звук вкл</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= ТЕСТ ================= -->
+<section id="test">
+  <div class="wrap">
+
+    <!-- старт -->
+    <div id="screen-start">
+      <div class="hero">
+        <div>
+          <span class="hero-jp jp">デレ診断・全26種</span>
+          <div class="kicker">Психо-тест · аниме-фольклор</div>
+          <h1>КАКАЯ ТЫ<br><span class="grad">ДЕРЕ?</span></h1>
+          <p class="hero-sub">Цундере, яндере, кудере… и ещё <b>23 типажа влюблённых</b> из аниме-фольклора.
+            Проживи сцены одной визуальной новеллы — и твоя любовная аура будет раскрыта. А потом собери <b>все 26 карт</b> в коллекцию.</p>
+          <div class="mode-row" role="group" aria-label="Режим теста">
+            <button class="mode-btn" data-mode="quick"><b>⚡ Быстрый</b><span>8 сцен · ~2 минуты · примерно</span></button>
+            <button class="mode-btn sel" data-mode="full"><b>💠 Полный</b><span>16 сцен · ~4 минуты · точный диагноз</span></button>
+          </div>
+          <div class="cta-row">
+            <button class="btn" id="btnStart">▶ Начать тест · 16 сцен</button>
+            <a class="btn-ghost" href="#encyclopedia">Все 26 типов ↓</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b data-count="26">0</b><span>типов дере</span></div>
+            <div class="stat"><b data-count="16">0</b><span>сцен новеллы</span></div>
+            <div class="stat"><b>6</b><span>осей ауры</span></div>
+            <div class="stat"><b>∞</b><span>попыток</span></div>
+          </div>
+          <button id="lastChip" hidden></button>
+        </div>
+        <div class="fate-zone">
+          <div class="fate-card" id="fateCard" data-open="tsundere" role="button" tabindex="0" aria-label="Открыть досье типажа">
+            <div class="fate-inner" id="fateInner"></div>
+          </div>
+          <span class="fate-hint">✦ карта судьбы листается сама · нажми — открой досье</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- квиз -->
+    <div id="screen-quiz" hidden>
+      <div class="quiz-head">
+        <button class="btn-ghost btn-sm" id="qQuit">✕ выйти</button>
+        <div class="q-scene"><span id="qNum">СЦЕНА 1 / 16</span><b id="qTitle">…</b></div>
+        <button class="btn-ghost btn-sm" id="qPrev">← назад</button>
+      </div>
+      <div class="q-progress" id="qProg"></div>
+      <div class="q-card" id="qCard"></div>
+      <div class="q-foot">
+        <div class="aura"><span class="aura-label">Твоя аура:</span><span id="auraChips"><span class="aura-none">…формируется</span></span></div>
+        <button class="btn-ghost btn-sm" id="qNext" hidden>далее →</button>
+        <span class="kbd-hint">клавиши 1–4 · Backspace — назад</span>
+      </div>
+    </div>
+
+    <!-- результат -->
+    <div id="screen-result" hidden>
+      <div class="res-meta" id="resMeta">ДИАГНОЗ ПОСТАВЛЕН</div>
+      <div class="res-grid">
+        <div class="res-card">
+          <span class="res-stamp">ДИАГНОЗ ✓</span>
+          <div class="res-you">ТЫ —</div>
+          <div class="res-emoji" id="resEmoji">😤</div>
+          <div class="res-jp jp" id="resJp">ツンデレ</div>
+          <h2 class="res-name" id="resName">ЦУНДЕРЕ</h2>
+          <div class="res-badges" id="resBadges"></div>
+          <blockquote class="res-quote" id="resQuote"></blockquote>
+          <div class="res-traits" id="resTraits"></div>
+          <div class="res-match">СОВПАДЕНИЕ <b id="resMatch">0%</b></div>
+          <div class="res-actions">
+            <button class="btn" id="btnPng">🖼 Сохранить карту PNG</button>
+            <button class="btn-ghost" id="btnShare">📋 Поделиться</button>
+            <button class="btn-ghost" id="btnAgain">↻ Пройти ещё</button>
+          </div>
+        </div>
+        <div class="res-side">
+          <div class="panel">
+            <h4>Разбор ауры · топ-3</h4>
+            <div id="resBars"></div>
+            <p class="mix-note" id="resMix"></p>
+          </div>
+          <div class="panel">
+            <h4>Гексагон чувств</h4>
+            <div class="radar-box" id="resRadar"></div>
+          </div>
+          <div class="panel">
+            <h4>Совместимость</h4>
+            <div class="pairs" id="resPairs"></div>
+          </div>
+          <div class="panel">
+            <h4>Коллекция</h4>
+            <div class="col-line">
+              <b id="resColN">1/26</b>
+              <div class="bar-track"><div class="bar-fill" id="resColBar" style="--bc:#ffb020"></div></div>
+              <a class="btn-ghost btn-sm" href="#collection">Открыть →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="res-back" id="btnHome">← вернуться к началу</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- бегущая строка -->
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+
+<!-- ================= КОЛЛЕКЦИЯ ================= -->
+<section id="collection" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Коллекция дере</h2><span class="sec-jp jp">コレクション</span>
+      <p class="sec-sub">Каждый пройденный тест открывает карту твоего типажа. Перепроходи в разных настроениях и собери все 26 — легенды выпадают не всем.</p>
+    </div>
+    <div class="col-top">
+      <span class="col-count">Собрано <b id="colCount">0</b> / 26</span>
+      <div class="col-bar"><i id="colBarFill"></i></div>
+      <button id="colReset">Сбросить коллекцию</button>
+    </div>
+    <div class="c-grid" id="cGrid"></div>
+  </div>
+</section>
+
+<!-- ================= ЭНЦИКЛОПЕДИЯ ================= -->
+<section id="encyclopedia" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Все 26 видов дере</h2><span class="sec-jp jp">図鑑・全種類</span>
+      <p class="sec-sub">Полный словарь дере-типажей: от классической пятёрки до легендарных редкостей. «Дере» (デレ) — от «дередере»: томиться от любви. Приставка слева решает всё.</p>
+    </div>
+    <div class="e-controls">
+      <div class="search-box">
+        <span class="s-ico">🔍</span>
+        <input id="eSearch" type="text" placeholder="Найти типаж… например «цундере» или « лёд »" autocomplete="off">
+        <button id="eClear" aria-label="Очистить поиск">✕</button>
+      </div>
+      <select id="rarSel" aria-label="Фильтр по редкости">
+        <option value="all">Любая редкость</option>
+        <option value="common">★ Обычные</option>
+        <option value="rare">★★ Редкие</option>
+        <option value="epic">★★★ Эпические</option>
+        <option value="legendary">★★★★ Легендарные</option>
+      </select>
+    </div>
+    <div class="fam-chips" id="famChips"></div>
+    <div id="eCount"></div>
+    <div class="e-grid" id="eGrid"></div>
+    <div id="eEmpty" hidden>
+      <div class="big">🫥</div>
+      <p>Ничего не нашлось… Попробуй «цундере», «кот» или сбрось фильтры.</p>
+      <br><button class="btn-ghost btn-sm" id="eReset">Сбросить фильтры</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Сделано с 💖 и 26 оттенками любви · <span class="jp">デレ//テスト</span> · типажи — фольклор аниме-фандома</p>
+    <a href="#test">наверх ↑</a>
+  </div>
+</footer>
+
+<div id="modal" hidden>
+  <div class="m-scrim" data-close></div>
+  <div class="m-box" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toasts"></div>
+<div id="flash"></div>
+
+<script>
+'use strict';
+/* ================= ДАННЫЕ: ВСЕ 26 ДЕРЕ ================= */
+const TYPES=[
+{key:'tsundere',ru:'Цундере',jp:'ツンデレ',romaji:'Tsundere',emoji:'😤',color:'#ff4d6d',color2:'#ff9e3d',fam:'classic',rar:'common',
+ desc:'Колючка с карамельной сердцевиной. Снаружи — «бака!» и фырканье, внутри — трепет и преданность; оттаивает медленно, но зато навсегда.',
+ quote:'Н-не думай, что я ради тебя старалась, бака!',traits:['гордость','скрытая нежность','верность','взрывной румянец'],
+ examples:['Тайга Айсака — «ТораДора!»','Аска Лэнгли — «Евангелион»','Рин Тосака — «Fate/stay night»'],
+ pair:'deredere',danger:'sadodere',aura:[55,90,40,45,35,90]},
+{key:'yandere',ru:'Яндере',jp:'ヤンデレ',romaji:'Yandere',emoji:'🔪',color:'#ff2450',color2:'#a3123f',fam:'classic',rar:'epic',
+ desc:'Любовь с острым лезвием. Ангельская улыбка и абсолютная, пугающая преданность: слово «мой» понимает буквально и без права на апелляцию.',
+ quote:'Если ты мой — значит, только мой. Навсегда. 🙂',traits:['одержимость','ревность','бесстрашие','тёмная харизма'],
+ examples:['Юно Гасай — «Дневник будущего»','Котоно́ Кацура — «Школьные дни»'],
+ pair:'undere',danger:'mayadere',aura:[85,45,100,70,10,95]},
+{key:'kuudere',ru:'Кудере',jp:'クーデレ',romaji:'Kuudere',emoji:'❄️',color:'#6fd6ff',color2:'#3a7bd5',fam:'classic',rar:'rare',
+ desc:'Лёд с тёплым ядром. Невозмутимость, минимум слов, максимум дела: чувства спрятаны за спокойствием, но тот, кто растопит лёд, получит целую вечность.',
+ quote:'…Я рядом. Этого достаточно.',traits:['хладнокровие','надёжность','лаконичность'],
+ examples:['Рей Аянами — «Евангелион»','Юкино Юкиношита — «Oregairu»','Канаде Тачибана — «Ангельские ритмы»'],
+ pair:'deredere',danger:'kamidere',aura:[40,55,25,10,65,20]},
+{key:'dandere',ru:'Дандере',jp:'ダンデレ',romaji:'Dandere',emoji:'🤫',color:'#b39ddb',color2:'#f4a7c3',fam:'classic',rar:'common',
+ desc:'Тишина, которая расцветает. Молчалива и застенчива с миром, но рядом с «тем самым» распускается, как сакура в апреле.',
+ quote:'…м-можно я просто побуду рядом?',traits:['скромность','чуткость','наблюдательность'],
+ examples:['Хината Хьюга — «Наруто»','Савако Куронума — «Kimi ni Todoke»'],
+ pair:'oradere',danger:'sadodere',aura:[70,25,30,15,95,35]},
+{key:'deredere',ru:'Дере-дере',jp:'デレデレ',romaji:'Deredere',emoji:'💖',color:'#ff7ab8',color2:'#ffd166',fam:'classic',rar:'common',
+ desc:'Солнечная любовь без фильтров. Обожает открыто, громко и искренне — без игр, масок и двойных доньев; нежность в чистом виде.',
+ quote:'Ты — моё любимое «доброе утро»!',traits:['искренность','энергия','тактильность','оптимизм'],
+ examples:['Тору Хонда — «Корзинка фруктов»','Орихимэ Иноуэ — «Блич»'],
+ pair:'kuudere',danger:'hinedere',aura:[95,20,35,55,20,45]},
+{key:'himedere',ru:'Химедере',jp:'姫デレ',romaji:'Himedere',emoji:'👑',color:'#ffb020',color2:'#ff5c9e',fam:'royal',rar:'rare',
+ desc:'Её Высочество, влюблённая. Требует поклонения, короны и лучшего места у окна; любит царственно — но взамен даёт верность короны.',
+ quote:'Свидание в восемь. Не опаздывать, подданный.',traits:['величие','требовательность','шарм'],
+ examples:['Кагуя Синомия — «Госпожа Кагуя»','Эрина Накири — «Повар-боец Сома»'],
+ pair:'undere',danger:'kamidere',aura:[55,95,45,40,10,85]},
+{key:'kamidere',ru:'Камидере',jp:'神デレ',romaji:'Kamidere',emoji:'⚡',color:'#c084fc',color2:'#ffd700',fam:'royal',rar:'legendary',
+ desc:'Божество с комплексом любви. Искренне считает себя центром вселенной и благосклонно позволяет себя обожать. Редчайший типаж — преклони колено.',
+ quote:'Тебе выпала честь любить меня. Цени.',traits:['абсолютная уверенность','амбиции','харизма божества'],
+ examples:['Лайт Ягами — «Тетрадь смерти»','Харухи Судзумия — «Меланхолия Харухи Судзумии»'],
+ pair:'megadere',danger:'himedere',aura:[35,100,55,50,5,90]},
+{key:'undere',ru:'Ундере',jp:'ウンデレ',romaji:'Undere',emoji:'🙇‍♀️',color:'#7ee8b2',color2:'#3ddc97',fam:'gentle',rar:'common',
+ desc:'«Да» на всё. Соглашается с любимым всегда и во всём, растворяется в его желаниях; нежность без границ и условий.',
+ quote:'Как скажешь… мне правда всё нравится, если ты рядом.',traits:['уступчивость','преданность','мягкость'],
+ examples:['Орихимэ Иноуэ — «Блич»','Хината Хьюга — ранние арки «Наруто»'],
+ pair:'himedere',danger:'sadodere',aura:[85,10,60,20,80,30]},
+{key:'bakadere',ru:'Бакадере',jp:'バカデレ',romaji:'Bakadere',emoji:'🤪',color:'#ffd166',color2:'#ff7ab8',fam:'chaos',rar:'common',
+ desc:'Хаос с сердечком. Глупит, спотыкается, забывает всё на свете — кроме любви. Счастье в режиме нон-стоп и лёгкий ветер в голове.',
+ quote:'Э-хе-хе! Я забыла, что хотела сказать… а, точно! Я тебя люблю!',traits:['непосредственность','оптимизм','непредсказуемость'],
+ examples:['Юи Хирасава — «K-On!»','Осака Касуга — «Адзуманга Дайо»'],
+ pair:'tsundere',danger:'hinedere',aura:[80,15,25,95,25,60]},
+{key:'bodere',ru:'Бодере',jp:'ボデレ',romaji:'Bodere',emoji:'👊',color:'#fb923c',color2:'#f43f5e',fam:'gentle',rar:'rare',
+ desc:'Смущение с кулаками. Стесняется до красноты, а от смущения… бьёт. Кулак — её неловкий язык любви, синяки — валентинки.',
+ quote:'Н-не смотри на меня так! *бум* …п-прости…',traits:['стеснительность','импульсивность','скрытая нежность'],
+ examples:['Нару Наруэсэгава — «Love Hina»','Микото Мисака — «Индекс волшебства»'],
+ pair:'bakadere',danger:'hajidere',aura:[60,45,35,65,70,70]},
+{key:'hinedere',ru:'Хинедере',jp:'ヒネデレ',romaji:'Hinedere',emoji:'😒',color:'#9aa7c7',color2:'#5c6b8a',fam:'dark',rar:'epic',
+ desc:'Циник с тайной нежностью. Мир разочаровал, люди — тем более; но одному-единственному человеку позволяет быть рядом. Это и есть её признание.',
+ quote:'Любовь — химическая ошибка. …Но ты — приятная.',traits:['сарказм','реализм','глубина'],
+ examples:['Хачиман Хикигая — «Oregairu»','Ореки Хотаро — «Хёка»'],
+ pair:'deredere',danger:'bakadere',aura:[30,70,25,30,50,55]},
+{key:'mayadere',ru:'Маядере',jp:'マヤデレ',romaji:'Mayadere',emoji:'🗡️',color:'#f472b6',color2:'#7c3aed',fam:'dark',rar:'epic',
+ desc:'Злодейка на твоей стороне. Была угрозой — стала союзницей: опасный флирт, интриги и адреналин. Любовь как сделка с самой красивой опасностью.',
+ quote:'Я могла тебя уничтожить. Но ты интереснее живым~',traits:['хитрость','опасность','страсть'],
+ examples:['Эсдес — «Убийца Акаме!»'],
+ pair:'rindere',danger:'yandere',aura:[55,75,60,55,15,80]},
+{key:'oradere',ru:'Орадере',jp:'オラデレ',romaji:'Oradere',emoji:'📢',color:'#ff6b35',color2:'#ffc300',fam:'chaos',rar:'common',
+ desc:'ОРА-ОРА с нежным ядром. Громкость на максимум, бравада и кураж; нежность прячет за криком, зато за своих порвёт любого.',
+ quote:'ОРААА! Кто тронул моего человека?!',traits:['кураж','громкость','верность стае'],
+ examples:['Камина — «Гуррен-Лаганн»','Иноскэ Хашибира — «Клинок, рассекающий демонов»'],
+ pair:'dandere',danger:'kuudere',aura:[65,70,30,90,20,75]},
+{key:'sadodere',ru:'Садодере',jp:'サドデレ',romaji:'Sadodere',emoji:'😈',color:'#ff2e88',color2:'#8b5cf6',fam:'dark',rar:'epic',
+ desc:'Насмешка как поцелуй. Обожает дразнить любимого до красных ушей: чем сильнее реакция — тем сильнее любовь. Её нежность звучит как «попался~».',
+ quote:'Ой, ты покраснел? Ещё разок~ 😏',traits:['игривость','контроль','обаяние'],
+ examples:['Нагаторо — «Не издевайся, Нагаторо»','Куруми Токисаки — «Дата живого»'],
+ pair:'tsundere',danger:'yandere',aura:[50,65,45,60,15,70]},
+{key:'shundere',ru:'Сюндере',jp:'シュンデレ',romaji:'Shundere',emoji:'🌧️',color:'#7dd3fc',color2:'#6366f1',fam:'gentle',rar:'rare',
+ desc:'Дождик за окном. Меланхолия и тихая грусть — её родная стихия; любовь для неё — лучик, который согревает пасмурный мир изнутри.',
+ quote:'Я всегда всё порчу… но ты почему-то остаёшься…',traits:['чувствительность','глубина','ранимость'],
+ examples:['Томоко Куроки — «Watamote»','Рей Кирияма — «Мартовский лев»'],
+ pair:'deredere',danger:'hinedere',aura:[65,20,45,20,80,65]},
+{key:'teledere',ru:'Теледере',jp:'テレデレ',romaji:'Teledere',emoji:'😳',color:'#fda4af',color2:'#fb7185',fam:'gentle',rar:'common',
+ desc:'Румянец на максималках. Сладкая и открытая, но стоит ему посмотреть на секунду дольше — краснеет до ушей и тает, как мороженое на солнце.',
+ quote:'Т-ты сегодня… н-ничего! Забудь, что я сказала!!',traits:['нежность','смущение','искренность'],
+ examples:['Косаки Онодера — «Нисэкой»','Мицури Канродзи — «Клинок, рассекающий демонов»'],
+ pair:'kuudere',danger:'sadodere',aura:[80,30,35,35,75,55]},
+{key:'hajidere',ru:'Хадзидере',jp:'ハジデレ',romaji:'Hajidere',emoji:'🫣',color:'#f9a8d4',color2:'#c4b5fd',fam:'gentle',rar:'rare',
+ desc:'Системный сбой от одного взгляда. Его взгляд — и процессор перегрет: прячется, краснеет, испаряется. Любит молча, зато очень-очень сильно.',
+ quote:'*звук закипающего чайника* …я просто мимо проходила!',traits:['застенчивость','скрытая страсть','милота'],
+ examples:['Коми-сан — «Komi Can’t Communicate»','Хината Хьюга — «Наруто»'],
+ pair:'rindere',danger:'bodere',aura:[75,15,50,30,100,60]},
+{key:'kanedere',ru:'Канадере',jp:'金デレ',romaji:'Kanedere',emoji:'💰',color:'#fbbf24',color2:'#a3e635',fam:'special',rar:'epic',
+ desc:'Любовь по прайсу. Ценит статус, блеск и надёжный кошелёк; романтика для неё — это инвестиции с процентами и красивый чек.',
+ quote:'Чувства чувствами, а подарки по расписанию. 💎',traits:['расчёт','амбиции','вкус к роскоши'],
+ examples:['Нами — «Ван-Пис»','Фудзико Мине — «Люпен III»'],
+ pair:'himedere',danger:'butsudere',aura:[35,80,40,35,20,60]},
+{key:'nyandere',ru:'Няндере',jp:'ニャンデレ',romaji:'Nyandere',emoji:'🐱',color:'#f0abfc',color2:'#fde68a',fam:'chaos',rar:'rare',
+ desc:'Кошачья нежность. Игривая и своенравная: ластится, когда захочет, мурчит по настроению и царапается ровно настолько, чтобы не отпускать.',
+ quote:'Ня~ сегодня ты мой диван. Не двигайся.',traits:['игривость','независимость','грация'],
+ examples:['Блэр — «Soul Eater»','Шоколада — «Nekopara»'],
+ pair:'kuudere',danger:'thugdere',aura:[70,55,35,75,30,55]},
+{key:'thugdere',ru:'Тагдере',jp:'ヤンキーデレ',romaji:'Thugdere',emoji:'💢',color:'#e0523c',color2:'#8d5a2b',fam:'dark',rar:'rare',
+ desc:'Гроза района с мягким сердцем. Для всех — кулаки и оскал, для него — неловкая забота и «шарф надень, простудишься». Контраст — её фишка.',
+ quote:'Кто его тронет — того я трону. Понял? …шарф надень.',traits:['свирепость','верность','скрытая забота'],
+ examples:['Рэви — «Пираты Чёрной лагуны»','Бакуго Кацуки — «Моя геройская академия»'],
+ pair:'dandere',danger:'nyandere',aura:[55,75,35,80,25,70]},
+{key:'oujidere',ru:'Оудзидере',jp:'王子デレ',romaji:'Oujidere',emoji:'🤴',color:'#93c5fd',color2:'#c7d2fe',fam:'royal',rar:'epic',
+ desc:'Принц на белом коне (конь — его самооценка). Безупречные манеры, эффектные жесты, лёгкий нарциссизм; ухаживает так, будто вокруг камеры.',
+ quote:'Позволь мне украсть этот вечер для нас, миледи.',traits:['галантность','эстетика','самолюбование'],
+ examples:['Тамаки Суо — «Клуб Оранской школы»'],
+ pair:'himedere',danger:'oradere',aura:[65,85,35,40,15,75]},
+{key:'dorodere',ru:'Дородере',jp:'ドロデレ',romaji:'Dorodere',emoji:'🌀',color:'#e879b9',color2:'#3b0764',fam:'dark',rar:'legendary',
+ desc:'Сироп с двойным дном. Снаружи — сахар и улыбки, внутри — мутный омут страстей. Милая… подозрительно милая. Легендарная редкость.',
+ quote:'Я такая счастливая с тобой~ …и никто. не. помешает. 🙂',traits:['обаяние','скрытность','непредсказуемость'],
+ examples:['Химико Тога — «Моя геройская академия»','Сато Мацузака — «Happy Sugar Life»'],
+ pair:'butsudere',danger:'yandere',aura:[70,40,85,65,30,90]},
+{key:'megadere',ru:'Мегадере',jp:'メガデレ',romaji:'Megadere',emoji:'💘',color:'#fb7185',color2:'#f472b6',fam:'chaos',rar:'rare',
+ desc:'Фанат №1 навсегда. Любовь уровня «божество»: преданность без тормозов, альбомы с его фото и готовность на всё. Не опасна — просто очень громко любит.',
+ quote:'Я собрала все твои чеки из кафе! Это же история любви!',traits:['преданность','энтузиазм','тотальная поддержка'],
+ examples:['Миса Аманэ — «Тетрадь смерти»','Альбедо — «Оверлорд»'],
+ pair:'kamidere',danger:'hinedere',aura:[90,30,90,60,40,80]},
+{key:'rindere',ru:'Риндере',jp:'リンデレ',romaji:'Rindere',emoji:'🎐',color:'#34d399',color2:'#0ea5e9',fam:'royal',rar:'epic',
+ desc:'Стальная лилия. Зрелая, собранная, достойная: любовь выражает поступками и спокойной силой. Рядом с ней даже хаос выпрямляет спину.',
+ quote:'Я разберусь. А ты — просто дыши.',traits:['достоинство','компетентность','сдержанная страсть'],
+ examples:['Сацуки Кирюин — «Kill la Kill»','Микаса Аккерман — «Атака титанов»'],
+ pair:'hajidere',danger:'bakadere',aura:[55,75,30,20,45,40]},
+{key:'bokodere',ru:'Бокодере',jp:'ボコデレ',romaji:'Bokodere',emoji:'🥊',color:'#f97316',color2:'#ef4444',fam:'chaos',rar:'epic',
+ desc:'Тычок вместо «люблю». Выражает привязанность лёгкими (и не очень) ударами: чем сильнее нравится — тем чаще прилетает. Спортзал любви.',
+ quote:'*бум* Это за то, что ты милый. *бум* А это просто так.',traits:['импульс','сила','неловкая нежность'],
+ examples:['Аканэ Тендо — «Ранма ½»','Винри Рокбелл — «Стальной алхимик»'],
+ pair:'butsudere',danger:'hajidere',aura:[60,55,35,85,35,75]},
+{key:'butsudere',ru:'Буцудере',jp:'仏デレ',romaji:'Butsudere',emoji:'🧘',color:'#9caf88',color2:'#e9d8a6',fam:'special',rar:'legendary',
+ desc:'Дзен влюблённого Будды. Абсолютный покой: всё принимает, ничего не форсирует. Любовь как тихое просветление. Легенда, которой всё равно. С любовью.',
+ quote:'Хм. Хорошо. …Чай будешь?',traits:['невозмутимость','принятие','мудрость'],
+ examples:['Сайтама — «Ванпанчмен»','Будда — «Saint Young Men»'],
+ pair:'dorodere',danger:'himedere',aura:[50,20,15,10,70,10]}
+];
+const T={}; TYPES.forEach(t=>T[t.key]=t);
+const FAM={classic:{label:'Классика',color:'#ff5c9e'},gentle:{label:'Нежные',color:'#f9a8d4'},royal:{label:'Властные',color:'#ffb020'},dark:{label:'Тёмные',color:'#ff3b5c'},chaos:{label:'Хаос',color:'#a3e635'},special:{label:'Особые',color:'#38d6f5'}};
+const RAR={common:{label:'Обычная',stars:'★',color:'#9db4c8'},rare:{label:'Редкая',stars:'★★',color:'#38d6f5'},epic:{label:'Эпическая',stars:'★★★',color:'#c084fc'},legendary:{label:'Легендарная',stars:'★★★★',color:'#ffb020'}};
+
+/* ================= СЦЕНАРИЙ: 16 СЦЕН ================= */
+const QUESTIONS=[
+{title:'Признание',emoji:'💌',text:'Он смотрит тебе в глаза и говорит: «Ты мне нравишься». Твоя реакция?',answers:[
+ {t:'Ч-что?! Б-бака! Не говори глупостей! …но… спасибо…',w:{tsundere:3,bodere:1,teledere:1}},
+ {t:'Наконец-то~ Теперь ты только мой. Навсегда. 🙂',w:{megadere:3,yandere:2,dorodere:1}},
+ {t:'…м-можно я просто… побуду рядом? *тихий кивок*',w:{dandere:3,kuudere:1,hajidere:1}},
+ {t:'АААА!! Я ТОЖЕ!! Ты лучший-лучший-лучший!!! 💖',w:{deredere:3,bakadere:1,megadere:1}}]},
+{title:'Тишина в чате',emoji:'📱',text:'Он не отвечает уже три часа. Что ты делаешь?',answers:[
+ {t:'Ничего. У меня есть свои дела. Ответит — прочту.',w:{kuudere:3,rindere:2,butsudere:1}},
+ {t:'Улыбнусь и выясню, с кем он онлайн. Мило улыбнусь.',w:{dorodere:3,yandere:2,megadere:1}},
+ {t:'Перечитаю переписку… наверное, я ему надоела…',w:{shundere:3,hajidere:1,dandere:1}},
+ {t:'Завалю его мемами, котиками и сердечками! Растоплю!',w:{deredere:3,nyandere:1,bakadere:1}}]},
+{title:'Комплимент',emoji:'🌸',text:'Он говорит, что ты сегодня очень милая.',answers:[
+ {t:'Разумеется. Можешь поклониться. 👑',w:{himedere:3,kamidere:2,oujidere:1}},
+ {t:'*покраснеть до ушей и испариться за шторы* н-неправда…',w:{hajidere:3,teledere:2,dandere:1}},
+ {t:'Хм? Докажи. Слова — дешёвка~ 😏',w:{sadodere:3,hinedere:2,tsundere:1}},
+ {t:'Ты тоже!! Ты вообще самый-самый на свете!',w:{undere:3,deredere:1,teledere:1}}]},
+{title:'Соперница',emoji:'👀',text:'Рядом с ним весь день крутится другая.',answers:[
+ {t:'Подойду и улыбнусь ей. Очень. Мило. Улыбнусь. 🔪',w:{yandere:3,dorodere:2,mayadere:1}},
+ {t:'Пф. Пусть попробует. Я лучше неё во всём — это закон природы.',w:{kamidere:3,himedere:2,tsundere:1}},
+ {t:'Это его выбор… я же никто… просто буду тише…',w:{shundere:3,dandere:1,undere:1}},
+ {t:'ОРААА! Вызову её на баттл! Проиграет — отойдёт!',w:{oradere:3,thugdere:2,bokodere:1}}]},
+{title:'Подарок',emoji:'🎁',text:'Он протягивает тебе подарок. Твой ход.',answers:[
+ {t:'…Спасибо. *молча уберу в самое сердце шкатулки*',w:{kuudere:3,dandere:2,rindere:1}},
+ {t:'Так… а сколько он стоит? Чисто из интереса. 💰',w:{kanedere:3,himedere:1,sadodere:1}},
+ {t:'ОЙ ОЙ ОЙ!! ЛУЧШИЙ ДЕНЬ!! Я СЪЕМ КОРОБКУ ОТ РАДОСТИ!',w:{bakadere:3,deredere:2,oradere:1}},
+ {t:'Ня~ как мило. Теперь ты должен мне ещё десять.',w:{nyandere:3,sadodere:2,himedere:1}}]},
+{title:'Ссора',emoji:'💢',text:'Вы поссорились из-за полной ерунды.',answers:[
+ {t:'Молчу три дня. Пусть сам догадается, в чём виноват.',w:{tsundere:3,hinedere:2,kuudere:1}},
+ {t:'*бью подушкой* БАКА! БАКА! БАКА!',w:{bokodere:3,bodere:2,tsundere:1}},
+ {t:'Ты прав. Ты всегда прав. Как скажешь…',w:{undere:3,teledere:1,dandere:1}},
+ {t:'Мир несправедлив. Как и эта ссора. *драматично смотрю в окно*',w:{hinedere:3,shundere:2,kamidere:1}}]},
+{title:'Свидание',emoji:'🎡',text:'Первое свидание. Куда ты его поведёшь?',answers:[
+ {t:'Крыша, закат, тишина. Слова не нужны.',w:{rindere:3,kuudere:2,butsudere:1}},
+ {t:'Аркадные автоматы! Я разнесу там всех, а он пусть смотрит!',w:{oradere:3,bakadere:2,thugdere:1}},
+ {t:'Ювелирный квартал. Пусть смотрит, учится и берёт на заметку. 💎',w:{kanedere:3,himedere:2,oujidere:1}},
+ {t:'Кафе с котиками! Ня~ 🐾 Будем гладить котиков и друг друга!',w:{nyandere:3,deredere:2,bakadere:1}}]},
+{title:'Секрет',emoji:'🤫',text:'Ты случайно узнала его главный секрет.',answers:[
+ {t:'Никому. Никогда. Это наше. Буду хранить как святыню.',w:{megadere:3,dandere:2,undere:1}},
+ {t:'Буду дразнить его этим каждый день, пока он не сгорит~ 😏',w:{sadodere:3,mayadere:2,nyandere:1}},
+ {t:'Секреты — валюта. Посмотрим, что он предложит за молчание.',w:{mayadere:3,kanedere:2,dorodere:1}},
+ {t:'Секрет? Какой секрет? Э-хе-хе, я уже забыла!',w:{bakadere:3,deredere:1,nyandere:1}}]},
+{title:'Фото',emoji:'📸',text:'Он предлагает сделать совместное фото.',answers:[
+ {t:'Только если я в центре кадра. Как и положено.',w:{himedere:3,oujidere:2,kamidere:1}},
+ {t:'*краснею, закрываюсь руками, издаю звук чайника*',w:{hajidere:3,teledere:2,bodere:1}},
+ {t:'Хорошо. Одно фото. Без лишних эмоций.',w:{rindere:3,kuudere:2,butsudere:1}},
+ {t:'Сделаем 300 кадров! И альбом! И коллаж на всю стену!',w:{megadere:3,deredere:2,bakadere:1}}]},
+{title:'Опоздание',emoji:'⏰',text:'Он опоздал на сорок минут.',answers:[
+ {t:'Я всё заметила и записала в блокнотик. Улыбаюсь. 🙂',w:{dorodere:3,yandere:2,megadere:1}},
+ {t:'Н-ничего страшного! Я тоже только пришла! (ждала час)',w:{teledere:3,undere:2,deredere:1}},
+ {t:'А? Опоздал? Смотри, какой жук пополз! И чай остыл. Хм.',w:{butsudere:3,bakadere:2,nyandere:1}},
+ {t:'Сорок минут моей жизни. Верни их. С процентами.',w:{hinedere:3,kamidere:2,tsundere:1}}]},
+{title:'Угроза',emoji:'⚡',text:'К нему лезет наглый хулиган.',answers:[
+ {t:'Встану между. Хулигана сломаю. Молча и буднично.',w:{thugdere:3,rindere:2,kuudere:1}},
+ {t:'*«случайно» достаю припрятанный нож* Он. Мой.',w:{yandere:3,mayadere:2,thugdere:1}},
+ {t:'ОРААА!! ТЫ КОГО ТРОНУЛ?! А НУ ПОЛУЧАЙ!',w:{oradere:3,thugdere:2,bokodere:1}},
+ {t:'*прячусь у него за спиной* т-ты же справишься?.. я верю…',w:{hajidere:3,undere:2,dandere:1}}]},
+{title:'Публичная похвала',emoji:'🎤',text:'Тебя хвалят при всех. Все смотрят.',answers:[
+ {t:'Естественно. Я — совершенство, привыкайте. ✨',w:{kamidere:3,himedere:2,oujidere:1}},
+ {t:'*умираю на месте* н-не надо… все же смотрят…',w:{teledere:3,hajidere:2,dandere:1}},
+ {t:'*изящный полупоклон* Благодарю. Вы слишком добры.',w:{oujidere:3,himedere:2,rindere:1}},
+ {t:'*прячусь за него* …с-спасибо… *шёпотом ему* это ты виноват…',w:{dandere:3,hajidere:1,teledere:1}}]},
+{title:'Простуда',emoji:'🤒',text:'Он слёг с температурой.',answers:[
+ {t:'Принесу лекарства. Поставлю на стол. Уйду без слов.',w:{kuudere:3,rindere:2,dandere:1}},
+ {t:'Сварю суп… оставлю у двери… и убегу, пока не проснулся.',w:{dandere:3,hajidere:1,teledere:1}},
+ {t:'Плед, суп, сто поцелуев в лобик! Лечу любовью!!',w:{deredere:3,teledere:1,bakadere:1}},
+ {t:'О~ теперь он слабенький и никуда не денется. Помучаю заботой~ 😈',w:{sadodere:3,dorodere:2,mayadere:1}}]},
+{title:'«Нам надо поговорить»',emoji:'🌩️',text:'Он серьёзно говорит: «Нам надо поговорить».',answers:[
+ {t:'Г-говори. Мне вообще всё равно! (сердце в пятки)',w:{tsundere:3,bodere:1,teledere:1}},
+ {t:'*от испуга и смущения бью его в плечо* Д-дурак! Не пугай так!',w:{bodere:3,bokodere:1,tsundere:1}},
+ {t:'Конечно, поговорим~ У меня как раз есть пара твоих секретов… 😏',w:{mayadere:3,kanedere:1,sadodere:1}},
+ {t:'Сначала покушаем! На голодный желудок грустить запрещено!',w:{bakadere:3,deredere:2,nyandere:1}}]},
+{title:'Твоя комната',emoji:'🛏️',text:'Если честно, твоя комната — это…',answers:[
+ {t:'Порядок и контроль. Всё подчинено моей воле. Как и мир.',w:{kamidere:3,rindere:1,himedere:1}},
+ {t:'Стена с его фото. Красные ниточки между ними. Красиво же. 🙂',w:{yandere:3,megadere:2,dorodere:1}},
+ {t:'Кабинет принца: шахматы, бархат, свечи, томик стихов.',w:{oujidere:3,himedere:1,rindere:1}},
+ {t:'Розовый трон у зеркала и корона на полке. 👑',w:{himedere:3,oujidere:2,kanedere:1}}]},
+{title:'Финал',emoji:'💘',text:'Закончи фразу: «Любовь — это…»',answers:[
+ {t:'…когда я краснею и не знаю, куда деть руки. И кулаки.',w:{bodere:3,hajidere:1,teledere:1}},
+ {t:'…битва! И я в ней всегда за своих! ОРА!',w:{thugdere:3,oradere:2,bokodere:1}},
+ {t:'…покой. Всё идёт, как идёт. Чай будешь?',w:{butsudere:3,kuudere:1,rindere:1}},
+ {t:'…лёгкий апперкот в плечо и «сам догадайся, бака!»',w:{bokodere:3,tsundere:1,thugdere:1}}]}
+];
+const QUICK=[0,3,4,5,8,10,13,15];
+const QCOLORS=['#ff5c9e','#8b5cf6','#38d6f5','#ffb020','#a3e635','#ff2e88','#6fd6ff','#f97316'];
+const AXES=['Нежность','Гордость','Одержимость','Хаос','Скромность','Драма'];
+
+/* ================= УТИЛИТЫ / ХРАНИЛИЩЕ ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={
+ get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let col=store.get('dereCol',{items:{}}); if(!col.items)col.items={};
+let stats=store.get('dereStats',{runs:0,last:null});
+let muted=store.get('dereMute',false);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtDate=ts=>new Date(ts).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});
+const ownedCount=()=>Object.keys(col.items).length;
+
+/* ================= ЗВУК (WebAudio-синтез) ================= */
+let AC=null,master=null,noiseBuf=null;
+function ac(){
+ if(!AC){
+  const Ctx=window.AudioContext||window.webkitAudioContext; if(!Ctx)return null;
+  AC=new Ctx(); master=AC.createGain(); master.gain.value=.45; master.connect(AC.destination);
+  noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
+  const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ }
+ if(AC.state==='suspended')AC.resume();
+ return AC;
+}
+function tone(f,o={}){
+ if(muted)return; const a=ac(); if(!a)return;
+ const{t=0,d=.15,type='sine',g=.2,slide=0}=o;
+ const osc=a.createOscillator(),v=a.createGain(),now=a.currentTime+t;
+ osc.type=type; osc.frequency.setValueAtTime(f,now);
+ if(slide)osc.frequency.exponentialRampToValueAtTime(slide,now+d);
+ v.gain.setValueAtTime(0,now); v.gain.linearRampToValueAtTime(g,now+.012);
+ v.gain.exponentialRampToValueAtTime(.0001,now+d);
+ osc.connect(v); v.connect(master); osc.start(now); osc.stop(now+d+.05);
+}
+function whoosh(){
+ if(muted)return; const a=ac(); if(!a)return;
+ const s=a.createBufferSource(); s.buffer=noiseBuf;
+ const f=a.createBiquadFilter(); f.type='bandpass'; f.Q.value=1.2;
+ f.frequency.setValueAtTime(600,a.currentTime); f.frequency.exponentialRampToValueAtTime(2400,a.currentTime+.22);
+ const v=a.createGain(); v.gain.setValueAtTime(.0001,a.currentTime);
+ v.gain.exponentialRampToValueAtTime(.16,a.currentTime+.05); v.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.3);
+ s.connect(f); f.connect(v); v.connect(master); s.start(); s.stop(a.currentTime+.32);
+}
+const SFX={
+ click(){tone(740,{d:.07,type:'triangle',g:.11})},
+ pick(){tone(523,{d:.12,type:'triangle',g:.15});tone(784,{t:.06,d:.16,type:'triangle',g:.13})},
+ next(){whoosh()},
+ back(){tone(420,{d:.1,type:'triangle',g:.09,slide:300})},
+ fanfare(r){const seq=[523,659,784,1046]; if(r==='epic')seq.push(1318); if(r==='legendary')seq.push(1318,1568);
+  seq.forEach((f,i)=>tone(f,{t:i*.09,d:.34,type:'triangle',g:.15})); tone(2093,{t:seq.length*.09,d:.5,type:'sine',g:.07})},
+ unlock(){tone(1568,{d:.4,type:'sine',g:.13});tone(2093,{t:.08,d:.5,type:'sine',g:.09})},
+ toggle(){tone(880,{d:.08,type:'square',g:.05})}
+};
+function updateSndBtn(){
+ $('#sndIco').textContent=muted?'🔇':'🔊';
+ $('#sndTxt').textContent=muted?'Тихо':'Звук вкл';
+ $('#sndBtn').classList.toggle('off',muted);
+}
+$('#sndBtn').addEventListener('click',()=>{muted=!muted;store.set('dereMute',muted);updateSndBtn();if(!muted)SFX.toggle();toast(muted?'🔇 Звук выключен':'🔊 Звук включён');});
+
+/* ================= ФОН: ЛЕПЕСТКИ + ЧАСТИЦЫ (один rAF) ================= */
+const cv=$('#fx'),cx=cv.getContext('2d');
+let W=0,H=0,DPR=1,raf=0,lastT=performance.now();
+const petals=[],sparks=[];
+function sizeFx(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+function newPetal(seed){return{x:Math.random()*W,y:seed?Math.random()*H:-24,r:5+Math.random()*8,vy:.35+Math.random()*.7,
+ ph:Math.random()*6.28,sw:.4+Math.random()*.8,rot:Math.random()*6.28,vr:(Math.random()-.5)*.02,
+ hue:[335,330,300,268,205,45][Math.floor(Math.random()*6)],a:.22+Math.random()*.38};}
+function initPetals(){petals.length=0;const n=RM?8:(W<720?14:26);for(let i=0;i<n;i++)petals.push(newPetal(true));}
+function burst(x,y,opt={}){
+ const{n=14,power=1,colors=['#ff5c9e','#ff2e88','#8b5cf6','#ffd166'],chars=['♥','✦','❀']}=opt;
+ const cnt=RM?Math.min(6,n):n;
+ for(let i=0;i<cnt;i++){
+  const life=900+Math.random()*500;
+  sparks.push({x,y,vx:(Math.random()-.5)*6*power,vy:-(2+Math.random()*4)*power,g:.12,
+   life,max:life,size:12+Math.random()*14,color:colors[Math.floor(Math.random()*colors.length)],
+   char:chars[Math.floor(Math.random()*chars.length)],rot:(Math.random()-.5)*.6});
+ }
+}
+function drawPetal(p){
+ cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);cx.globalAlpha=p.a;
+ cx.fillStyle=`hsl(${p.hue} 85% 72%)`;
+ const r=p.r;cx.beginPath();cx.moveTo(0,-r);
+ cx.bezierCurveTo(r*.9,-r*.6,r*.7,r*.5,0,r);
+ cx.bezierCurveTo(-r*.7,r*.5,-r*.9,-r*.6,0,-r);cx.fill();cx.restore();
+}
+function loop(t){
+ const dt=Math.min(32,t-lastT);lastT=t;
+ cx.clearRect(0,0,W,H);
+ for(const p of petals){
+  p.y+=p.vy*dt*.06; p.x+=Math.sin(p.ph+t*.001*p.sw)*.3; p.rot+=p.vr*dt*.06;
+  if(p.y>H+26){Object.assign(p,newPetal(false));}
+  if(p.x<-30)p.x=W+20; if(p.x>W+30)p.x=-20;
+  drawPetal(p);
+ }
+ for(let i=sparks.length-1;i>=0;i--){
+  const s=sparks[i];s.life-=dt;
+  if(s.life<=0){sparks.splice(i,1);continue;}
+  s.vy+=s.g*dt*.06;s.x+=s.vx*dt*.06;s.y+=s.vy*dt*.06;s.rot+=.02;
+  cx.save();cx.translate(s.x,s.y);cx.rotate(s.rot);cx.globalAlpha=Math.max(0,s.life/s.max);
+  cx.fillStyle=s.color;cx.font=`${s.size}px serif`;cx.textAlign='center';cx.textBaseline='middle';
+  cx.fillText(s.char,0,0);cx.restore();
+ }
+ cx.globalAlpha=1;
+ raf=requestAnimationFrame(loop);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){cancelAnimationFrame(raf);raf=0;}
+ else if(!raf){lastT=performance.now();raf=requestAnimationFrame(loop);}
+});
+addEventListener('resize',()=>{sizeFx();});
+
+/* ================= РАДАР ================= */
+function radarSVG(t,size=320){
+ const cX=180,cY=132,R=88,LR=118;
+ const pt=(i,r)=>{const a=(-90+i*60)*Math.PI/180;return[cX+r*Math.cos(a),cY+r*Math.sin(a)];};
+ let rings='';[1/3,2/3,1].forEach(k=>{
+  rings+=`<polygon points="${AXES.map((_,i)=>pt(i,R*k).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.09)"/>`;});
+ let axl='';AXES.forEach((_,i)=>{const[x,y]=pt(i,R);
+  axl+=`<line x1="${cX}" y1="${cY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.07)"/>`;});
+ const poly=t.aura.map((v,i)=>pt(i,R*v/100).map(n=>n.toFixed(1)).join(',')).join(' ');
+ const dots=t.aura.map((v,i)=>{const[x,y]=pt(i,R*v/100);
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${t.color}"/>`;}).join('');
+ const labels=AXES.map((s,i)=>{const[x,y]=pt(i,LR);
+  return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="11.5" fill="#b9a8d6" font-family="Rubik,sans-serif">${s}</text>`;}).join('');
+ return `<svg viewBox="0 0 360 264" width="${size}" style="max-width:100%" role="img" aria-label="Гексагон ауры: ${t.ru}">${rings}${axl}<polygon points="${poly}" fill="${t.color}44" stroke="${t.color}" stroke-width="2" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+}
+
+/* ================= ТОСТЫ / ВСПЫШКА ================= */
+function toast(msg,kind=''){
+ const box=$('#toasts');
+ while(box.children.length>=3)box.firstChild.remove();
+ const el=document.createElement('div');el.className='toast '+kind;el.textContent=msg;
+ box.appendChild(el);
+ setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),320);},3200);
+}
+function flash(color){
+ const f=$('#flash');
+ f.style.background=`radial-gradient(circle at 50% 38%, ${color}66, transparent 62%)`;
+ f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
+}
+
+/* ================= СОСТОЯНИЕ ТЕСТА ================= */
+let mode='full',order=[],qi=0,answers=[],locked=false,typeMax={},curResult=null;
+const scrStart=$('#screen-start'),scrQuiz=$('#screen-quiz'),scrRes=$('#screen-result');
+function show(el){[scrStart,scrQuiz,scrRes].forEach(s=>s.hidden=s!==el);$('#test').scrollIntoView({behavior:RM?'auto':'smooth'});}
+function setMode(m){
+ mode=m;
+ $$('.mode-btn').forEach(b=>b.classList.toggle('sel',b.dataset.mode===m));
+ $('#btnStart').textContent=`▶ Начать тест · ${m==='full'?16:8} сцен`;
+}
+$$('.mode-btn').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);SFX.click();}));
+function computeTypeMax(){
+ typeMax={};
+ TYPES.forEach(t=>{
+  typeMax[t.key]=order.reduce((sum,qi2)=>sum+Math.max(...QUESTIONS[qi2].answers.map(a=>a.w[t.key]||0)),0);
+ });
+}
+function startQuiz(){
+ order=mode==='full'?QUESTIONS.map((_,i)=>i):[...QUICK];
+ answers=Array(order.length).fill(null);qi=0;locked=false;
+ computeTypeMax();
+ show(scrQuiz);renderQuestion('l');updateAura();SFX.next();
+}
+function scores(upTo=answers.length){
+ const sc={};TYPES.forEach(t=>sc[t.key]=0);
+ answers.forEach((a,i)=>{if(a==null||i>=upTo)return;
+  const w=QUESTIONS[order[i]].answers[a].w;for(const k in w)sc[k]+=w[k];});
+ return sc;
+}
+function matchPct(sc,key){return typeMax[key]?Math.min(100,Math.round(100*sc[key]/typeMax[key])):0;}
+function ranked(sc){
+ return Object.entries(sc).filter(([,v])=>v>0)
+  .sort((a,b)=>b[1]-a[1]||matchPct(sc,b[0])-matchPct(sc,a[0]));
+}
+function renderQuestion(dir){
+ const q=QUESTIONS[order[qi]],qc=QCOLORS[qi%QCOLORS.length];
+ $('#qNum').textContent=`СЦЕНА ${qi+1} / ${order.length}${mode==='quick'?' · БЫСТРЫЙ':''}`;
+ $('#qTitle').textContent=q.title;
+ $('#qProg').innerHTML=order.map((_,i)=>`<i class="${i<qi?'done':i===qi?'cur':''}"></i>`).join('');
+ $('#qPrev').disabled=qi===0;$('#qPrev').style.opacity=qi===0?.4:1;
+ $('#qNext').hidden=answers[qi]==null;
+ $('#qNext').textContent=qi===order.length-1?'к результату ✦':'далее →';
+ const card=$('#qCard');
+ card.style.setProperty('--qc',qc);
+ card.innerHTML=`<div class="q-mood">${q.emoji}</div><p class="q-text">${q.text}</p>
+  <div class="q-answers">${q.answers.map((a,i)=>
+   `<button class="choice ${answers[qi]===i?'picked':''}" data-i="${i}"><span class="key">${i+1}</span><span>${a.t}</span></button>`).join('')}</div>`;
+ card.classList.remove('in-l','in-r');void card.offsetWidth;card.classList.add(dir==='r'?'in-r':'in-l');
+ locked=false;
+}
+function updateAura(){
+ const done=answers.filter(a=>a!=null).length;
+ if(!done){$('#auraChips').innerHTML='<span class="aura-none">…формируется</span>';return;}
+ const sc=scores(),total=Object.values(sc).reduce((a,b)=>a+b,0);
+ const top=ranked(sc).slice(0,3);
+ $('#auraChips').innerHTML=top.map(([k,v])=>{const t=T[k];
+  return `<span class="aura-chip" style="--tc:${t.color}">${t.emoji} ${t.ru} <b>${Math.round(100*v/total)}%</b></span>`;}).join('');
+}
+function pick(i){
+ if(locked||scrQuiz.hidden)return;
+ const q=QUESTIONS[order[qi]];if(!q.answers[i])return;
+ locked=true;answers[qi]=i;
+ const btn=$(`#qCard .choice[data-i="${i}"]`);
+ $$('#qCard .choice').forEach(c=>c.classList.remove('picked'));
+ if(btn){btn.classList.add('picked');
+  const r=btn.getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height/2,{n:10,power:.8});}
+ SFX.pick();updateAura();
+ setTimeout(()=>{
+  if(qi===order.length-1)finish();
+  else{qi++;renderQuestion('l');SFX.next();}
+ },RM?60:430);
+}
+function prevQ(){if(qi>0&&!locked){qi--;renderQuestion('r');SFX.back();}}
+function nextQ(){
+ if(answers[qi]==null||locked)return;
+ if(qi===order.length-1)finish();
+ else{qi++;renderQuestion('l');SFX.next();}
+}
+$('#qCard').addEventListener('click',e=>{const c=e.target.closest('.choice');if(c)pick(+c.dataset.i);});
+$('#qPrev').addEventListener('click',prevQ);
+$('#qNext').addEventListener('click',nextQ);
+$('#qQuit').addEventListener('click',()=>{show(scrStart);SFX.back();toast('Тест сброшен — аура散了… ой, рассеялась');});
+$('#btnStart').addEventListener('click',startQuiz);
+$('#btnAgain').addEventListener('click',startQuiz);
+$('#btnHome').addEventListener('click',()=>{show(scrStart);SFX.click();});
+
+/* ================= РЕЗУЛЬТАТ ================= */
+function finish(){
+ const sc=scores(),rank=ranked(sc);
+ const winner=T[rank[0][0]],match=matchPct(sc,winner.key);
+ const isNew=!col.items[winner.key];
+ const old=col.items[winner.key];
+ col.items[winner.key]={n:(old?old.n:0)+1,first:old?old.first:Date.now(),last:Date.now()};
+ store.set('dereCol',col);
+ stats.runs++;stats.last=winner.key;store.set('dereStats',stats);
+ curResult={t:winner,match,rank,isNew};
+ renderResult(curResult);
+ show(scrRes);
+ flash(winner.rar==='legendary'?'#ffb020':winner.color);
+ setTimeout(()=>{
+  const r=$('.res-card').getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height*.3,{n:winner.rar==='legendary'?46:30,power:1.5,
+   colors:[winner.color,winner.color2,'#ffd166','#ff5c9e']});
+ },RM?0:250);
+ SFX.fanfare(winner.rar);
+ if(isNew){setTimeout(()=>{SFX.unlock();toast(`📔 Новая дере в коллекции: ${winner.emoji} ${winner.ru}!`,'gold');},700);}
+ if(winner.rar==='legendary')setTimeout(()=>toast('✨ ЛЕГЕНДАРНАЯ ДЕРЕ! Редчайший типаж!','gold'),1300);
+ updateNavCol(true);renderCollection();updateLastChip();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  $$('#resBars .bar-fill').forEach(b=>b.style.width=b.dataset.w+'%');
+  $('#resColBar').style.width=Math.round(100*ownedCount()/26)+'%';
+ }));
+}
+function renderResult({t,match,rank,isNew}){
+ scrRes.style.setProperty('--tc',t.color);scrRes.style.setProperty('--tc2',t.color2);
+ $('#resMeta').textContent=`ДИАГНОЗ ПОСТАВЛЕН · ${order.length} СЦЕН · ПОПЫТКА №${stats.runs}`;
+ $('#resEmoji').textContent=t.emoji;
+ $('#resJp').textContent=t.jp;
+ $('#resName').textContent=t.ru.toUpperCase();
+ const r=RAR[t.rar],f=FAM[t.fam];
+ $('#resBadges').innerHTML=
+  `<span class="chip rar" style="color:${r.color};border-color:${r.color}66">${r.stars} ${r.label}</span>
+   <span class="chip" style="color:${f.color};border-color:${f.color}66">${f.label}</span>
+   ${isNew?'<span class="chip new">✦ NEW! +1 к коллекции</span>':'<span class="chip own">✓ уже в коллекции</span>'}`;
+ $('#resQuote').textContent='«'+t.quote+'»';
+ $('#resQuote').style.borderColor=t.color;
+ $('#resTraits').innerHTML=t.traits.map(x=>`<span class="trait">${x}</span>`).join('');
+ $('#resMatch').textContent=match+'%';
+ $('#resBars').innerHTML=rank.slice(0,3).map(([k],i)=>{const tt=T[k],m=matchPct(scores(),k);
+  return `<div class="bar-row"><div class="bl"><span style="color:var(--ink);font-weight:600">${tt.emoji} ${tt.ru}${i===0?' — ты':''}</span><span>${m}%</span></div>
+   <div class="bar-track"><div class="bar-fill" data-w="${m}" style="--bc:${tt.color}"></div></div></div>`;}).join('');
+ const second=rank[1]?T[rank[1][0]]:null;
+ $('#resMix').innerHTML=second?`Примесь: в тебе также живёт <b style="color:${second.color}">${second.emoji} ${second.ru}</b> — ${matchPct(scores(),second.key)}%. Чистых типов не бывает~`:'';
+ $('#resRadar').innerHTML=radarSVG(t,330);
+ const p=T[t.pair],d=T[t.danger];
+ $('#resPairs').innerHTML=
+  `<button class="pair good" data-open="${p.key}">💞 Идеальная пара<b>${p.emoji} ${p.ru}</b></button>
+   <button class="pair bad" data-open="${d.key}">⚡ Опасная смесь<b>${d.emoji} ${d.ru}</b></button>`;
+ $('#resColN').textContent=ownedCount()+'/26';
+ $('#resColBar').dataset.w=Math.round(100*ownedCount()/26);
+ $('#resColBar').style.width='0%';
+}
+
+/* ================= ЭКСПОРТ PNG ================= */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function wrapText(c,text,max){
+ const words=text.split(' '),lines=[];let cur='';
+ for(const w of words){const test=cur?cur+' '+w:w;
+  if(c.measureText(test).width>max&&cur){lines.push(cur);cur=w;}else cur=test;}
+ if(cur)lines.push(cur);return lines;
+}
+async function exportCard(){
+ if(!curResult)return;
+ const{t,match}=curResult;
+ try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]);}catch(e){}
+ const c=document.createElement('canvas');c.width=720;c.height=1160;const g=c.getContext('2d');
+ g.fillStyle='#17102a';g.fillRect(0,0,720,1160);
+ let gl=g.createRadialGradient(360,290,40,360,290,520);gl.addColorStop(0,t.color+'55');gl.addColorStop(1,'transparent');
+ g.fillStyle=gl;g.fillRect(0,0,720,1160);
+ gl=g.createRadialGradient(620,980,40,620,980,480);gl.addColorStop(0,t.color2+'44');gl.addColorStop(1,'transparent');
+ g.fillStyle=gl;g.fillRect(0,0,720,1160);
+ g.strokeStyle=t.color;g.lineWidth=3;rr(g,24,24,672,1112,26);g.stroke();
+ g.strokeStyle=t.color+'55';g.lineWidth=1;rr(g,36,36,648,1088,20);g.stroke();
+ g.textAlign='center';g.textBaseline='middle';
+ g.fillStyle='#b9a8d6';g.font='600 19px Rubik, sans-serif';
+ g.fillText('D E R E / / T E S T · Д И А Г Н О З  А У Р Ы',360,84);
+ g.font='96px "Segoe UI Emoji","Noto Color Emoji",sans-serif';g.fillText(t.emoji,360,196);
+ g.fillStyle=t.color;g.font='800 44px "M PLUS Rounded 1c", sans-serif';g.fillText(t.jp,360,290);
+ let fs=54;g.font=`900 ${fs}px Unbounded, sans-serif`;
+ const name=t.ru.toUpperCase();
+ while(g.measureText(name).width>600&&fs>30){fs-=3;g.font=`900 ${fs}px Unbounded, sans-serif`;}
+ const ng=g.createLinearGradient(140,0,580,0);ng.addColorStop(0,t.color);ng.addColorStop(1,t.color2);
+ g.fillStyle=ng;g.fillText(name,360,352);
+ const r=RAR[t.rar];
+ g.fillStyle=r.color;g.font='700 21px Rubik, sans-serif';
+ g.fillText(`${r.stars} ${r.label} · ${FAM[t.fam].label}`,360,404);
+ g.fillStyle='#f6eefb';g.font='700 24px Rubik, sans-serif';g.fillText('СОВПАДЕНИЕ',300,462);
+ g.fillStyle=t.color;g.font='900 46px Unbounded, sans-serif';g.fillText(match+'%',478,462);
+ g.font='600 19px Rubik, sans-serif';
+ const chips=t.traits.map(x=>({x,w:g.measureText(x).width+34}));
+ const totalW=chips.reduce((a,b)=>a+b.w,0)+(chips.length-1)*10;
+ let cxp=360-totalW/2;
+ chips.forEach(ch=>{g.fillStyle=t.color+'22';rr(g,cxp,506,ch.w,40,20);g.fill();
+  g.strokeStyle=t.color+'88';g.lineWidth=1.5;rr(g,cxp,506,ch.w,40,20);g.stroke();
+  g.fillStyle='#f6eefb';g.fillText(ch.x,cxp+ch.w/2,527);cxp+=ch.w+10;});
+ const cX=360,cY=770,R=128,LR=168;
+ const pt=(i,rad)=>{const a=(-90+i*60)*Math.PI/180;return[cX+rad*Math.cos(a),cY+rad*Math.sin(a)];};
+ [1/3,2/3,1].forEach(k=>{g.beginPath();AXES.forEach((_,i)=>{const[x,y]=pt(i,R*k);i?g.lineTo(x,y):g.moveTo(x,y);});
+  g.closePath();g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;g.stroke();});
+ AXES.forEach((_,i)=>{const[x,y]=pt(i,R);g.beginPath();g.moveTo(cX,cY);g.lineTo(x,y);g.strokeStyle='rgba(255,255,255,.08)';g.stroke();});
+ g.beginPath();t.aura.forEach((v,i)=>{const[x,y]=pt(i,R*v/100);i?g.lineTo(x,y):g.moveTo(x,y);});g.closePath();
+ g.fillStyle=t.color+'44';g.fill();g.strokeStyle=t.color;g.lineWidth=3;g.stroke();
+ t.aura.forEach((v,i)=>{const[x,y]=pt(i,R*v/100);g.beginPath();g.arc(x,y,5,0,7);g.fillStyle=t.color;g.fill();});
+ g.fillStyle='#b9a8d6';g.font='600 17px Rubik, sans-serif';
+ AXES.forEach((s,i)=>{const[x,y]=pt(i,LR);g.fillText(s,x,y);});
+ g.fillStyle='#d9ccec';g.font='italic 500 23px Rubik, sans-serif';
+ const lines=wrapText(g,'«'+t.quote+'»',560).slice(0,3);
+ lines.forEach((ln,i)=>g.fillText(ln,360,972+i*34));
+ g.fillStyle='#8d7cb0';g.font='600 17px Rubik, sans-serif';
+ g.fillText('26 типов дере · пройди тест и собери их все ♥',360,1108);
+ const done=url=>{const a=document.createElement('a');a.href=url;a.download=`dere-${t.romaji.toLowerCase()}.png`;
+  document.body.appendChild(a);a.click();a.remove();toast('🖼 Карта сохранена!','gold');SFX.unlock();};
+ if(c.toBlob)c.toBlob(b=>{if(!b){done(c.toDataURL('image/png'));return;}
+  const u=URL.createObjectURL(b);done(u);setTimeout(()=>URL.revokeObjectURL(u),4000);},'image/png');
+ else done(c.toDataURL('image/png'));
+}
+$('#btnPng').addEventListener('click',exportCard);
+$('#btnShare').addEventListener('click',async()=>{
+ if(!curResult)return;const{t,match}=curResult;
+ const txt=`Моя дере — ${t.ru.toUpperCase()} (${t.jp}) ${t.emoji}! Совпадение ${match}%. А ты какая дере? Всего 26 типов — от цундере до буцудере 💖`;
+ try{await navigator.clipboard.writeText(txt);toast('📋 Результат скопирован — хвастайся!');}
+ catch(e){
+  const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('📋 Результат скопирован!');}catch(e2){toast('Не удалось скопировать 😿','warn');}
+  ta.remove();
+ }
+ SFX.click();
+});
+
+/* ================= КОЛЛЕКЦИЯ ================= */
+function updateNavCol(bump){
+ const el=$('#navCol');el.textContent=`📔 ${ownedCount()}/26`;
+ if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');}
+}
+function renderCollection(){
+ $('#colCount').textContent=ownedCount();
+ $('#colBarFill').style.width=Math.round(100*ownedCount()/26)+'%';
+ $('#cGrid').innerHTML=TYPES.map(t=>{
+  const o=col.items[t.key];
+  if(o)return `<button class="c-card open" data-open="${t.key}" style="--tc:${t.color}">
+   <span class="c-emoji">${t.emoji}</span><b>${t.ru}</b><span class="jp">${t.jp}</span><span class="c-n">×${o.n}</span></button>`;
+  return `<button class="c-card locked" data-locked="${t.key}">
+   <span class="c-q">？</span><b>???</b><span class="c-hint">${RAR[t.rar].stars}</span></button>`;
+ }).join('');
+}
+let resetArm=0;
+$('#colReset').addEventListener('click',()=>{
+ const b=$('#colReset');
+ if(!resetArm){
+  if(!ownedCount()){toast('Коллекция и так пуста 🫙');return;}
+  b.textContent='Точно стереть всё?';b.classList.add('arm');SFX.back();
+  resetArm=setTimeout(()=>{b.textContent='Сбросить коллекцию';b.classList.remove('arm');resetArm=0;},3000);
+ }else{
+  clearTimeout(resetArm);resetArm=0;b.textContent='Сбросить коллекцию';b.classList.remove('arm');
+  col={items:{}};store.set('dereCol',col);renderCollection();updateNavCol(true);
+  toast('🗑 Коллекция очищена — 26 карт снова ждут','warn');SFX.back();
+ }
+});
+
+/* ================= ЭНЦИКЛОПЕДИЯ ================= */
+let eFilter={q:'',fam:'all',rar:'all'};
+function renderFamChips(){
+ const all=[['all','Все 26','#ff5c9e'],...Object.entries(FAM).map(([k,v])=>[k,v.label,v.color])];
+ $('#famChips').innerHTML=all.map(([k,label,c])=>
+  `<button class="fam-chip ${eFilter.fam===k?'on':''}" data-fam="${k}" style="--fc:${c}">${label}</button>`).join('');
+}
+function renderEncyclopedia(){
+ const q=eFilter.q.trim().toLowerCase();
+ const list=TYPES.filter(t=>{
+  if(eFilter.fam!=='all'&&t.fam!==eFilter.fam)return false;
+  if(eFilter.rar!=='all'&&t.rar!==eFilter.rar)return false;
+  if(q){const hay=(t.ru+' '+t.jp+' '+t.romaji+' '+t.desc+' '+t.traits.join(' ')+' '+t.examples.join(' ')).toLowerCase();
+   if(!hay.includes(q))return false;}
+  return true;
+ });
+ $('#eCount').innerHTML=`Найдено: <b>${list.length}</b> из 26`;
+ $('#eEmpty').hidden=list.length>0;
+ $('#eGrid').innerHTML=list.map(t=>{const r=RAR[t.rar];
+  return `<article class="e-card" data-open="${t.key}" style="--tc:${t.color};--tc2:${t.color2}" tabindex="0" role="button" aria-label="Досье: ${t.ru}">
+   <div class="e-top"><span class="e-emoji">${t.emoji}</span><div><h3>${t.ru}</h3><div class="jp">${t.jp} · ${t.romaji}</div></div>
+   <span class="e-rar" style="color:${r.color}" title="${r.label}">${r.stars}</span></div>
+   <p>${t.desc}</p>
+   <div class="e-traits">${t.traits.slice(0,3).map(x=>`<span>${x}</span>`).join('')}</div>
+   <div class="e-foot"><span class="e-fam">${FAM[t.fam].label}</span><span class="e-more" style="color:${t.color}">Досье →</span></div>
+  </article>`;}).join('');
+}
+$('#eSearch').addEventListener('input',e=>{eFilter.q=e.target.value;renderEncyclopedia();});
+$('#eClear').addEventListener('click',()=>{$('#eSearch').value='';eFilter.q='';renderEncyclopedia();SFX.click();});
+$('#rarSel').addEventListener('change',e=>{eFilter.rar=e.target.value;renderEncyclopedia();SFX.click();});
+$('#famChips').addEventListener('click',e=>{const c=e.target.closest('.fam-chip');if(!c)return;
+ eFilter.fam=c.dataset.fam;renderFamChips();renderEncyclopedia();SFX.click();});
+$('#eReset').addEventListener('click',()=>{eFilter={q:'',fam:'all',rar:'all'};
+ $('#eSearch').value='';$('#rarSel').value='all';renderFamChips();renderEncyclopedia();SFX.click();});
+
+/* ================= МОДАЛКА-ДОСЬЕ ================= */
+let modalKey=null,lastFocus=null;
+function modalHTML(t){
+ const o=col.items[t.key],r=RAR[t.rar],f=FAM[t.fam],p=T[t.pair],d=T[t.danger];
+ return `<div class="m-band" style="--tc:${t.color};--tc2:${t.color2}">
+  <button class="m-close" data-close aria-label="Закрыть">✕</button>
+  <div class="m-emoji">${t.emoji}</div><div class="m-jp jp">${t.jp}</div>
+  <h3>${t.ru}</h3><div class="m-rom">${t.romaji}</div></div>
+ <div class="m-body">
+  <div class="chips">
+   <span class="chip rar" style="color:${r.color};border-color:${r.color}66">${r.stars} ${r.label}</span>
+   <span class="chip" style="color:${f.color};border-color:${f.color}66">${f.label}</span>
+   ${o?`<span class="chip own">✓ в коллекции ×${o.n}</span>`:''}
+  </div>
+  <p class="m-desc">${t.desc}</p>
+  <blockquote class="m-quote" style="border-color:${t.color}">«${t.quote}»</blockquote>
+  <div class="m-traits">${t.traits.map(x=>`<span class="trait" style="--tc:${t.color}">${x}</span>`).join('')}</div>
+  <div class="m-radar"><h4>Гексагон ауры</h4>${radarSVG(t,330)}</div>
+  <div class="m-ex"><h4>Знаменитые представители</h4><ul>${t.examples.map(e=>`<li>${e}</li>`).join('')}</ul></div>
+  <div class="m-pairs">
+   <button class="pair good" data-open="${p.key}">💞 Идеальная пара<b>${p.emoji} ${p.ru}</b></button>
+   <button class="pair bad" data-open="${d.key}">⚡ Опасная смесь<b>${d.emoji} ${d.ru}</b></button>
+  </div>
+  ${o?`<div class="m-own">Впервые открыта: ${fmtDate(o.first)} · получена ${o.n} раз(а)</div>`
+    :`<div class="m-own dim">Ещё не открыта в твоей коллекции — пройди тест!</div>`}
+  <div class="m-nav"><button id="mPrev">← предыдущая</button><button id="mNext">следующая →</button></div>
+ </div>`;
+}
+function openModal(key){
+ if(!T[key])return;
+ if(!modalKey)lastFocus=document.activeElement;
+ modalKey=key;
+ const box=$('#modalBox');box.innerHTML=modalHTML(T[key]);box.scrollTop=0;
+ $('#modal').hidden=false;document.body.classList.add('no-scroll');
+ const cb=box.querySelector('.m-close');if(cb)cb.focus();
+ SFX.click();
+}
+function closeModal(){
+ $('#modal').hidden=true;document.body.classList.remove('no-scroll');modalKey=null;
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+ SFX.back();
+}
+function cycleModal(dir){
+ const i=TYPES.findIndex(t=>t.key===modalKey);
+ openModal(TYPES[(i+dir+TYPES.length)%TYPES.length].key);
+}
+$('#modal').addEventListener('click',e=>{
+ if(e.target.closest('[data-close]')){closeModal();return;}
+ if(e.target.closest('#mPrev')){cycleModal(-1);return;}
+ if(e.target.closest('#mNext')){cycleModal(1);return;}
+});
+/* единый делегат: всё, что открывает досье */
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-open]');
+ if(o){openModal(o.dataset.open);return;}
+ const l=e.target.closest('[data-locked]');
+ if(l){l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');
+  toast('🔒 Эта дере ещё не открыта — пройди тест!','warn');SFX.back();}
+});
+/* клавиатура */
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select,textarea'))return;
+ if(modalKey){
+  if(e.key==='Escape')closeModal();
+  if(e.key==='ArrowLeft')cycleModal(-1);
+  if(e.key==='ArrowRight')cycleModal(1);
+  return;
+ }
+ if(!scrQuiz.hidden){
+  if(['1','2','3','4'].includes(e.key))pick(+e.key-1);
+  else if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();prevQ();}
+  else if(e.key==='ArrowRight')nextQ();
+  else if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.open)openModal(e.target.dataset.open);
+ }
+});
+$('#fateCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal($('#fateCard').dataset.open);}});
+
+/* ================= КАРТА СУДЬБЫ / БЕГУЩАЯ СТРОКА ================= */
+let fateIdx=Math.floor(Math.random()*TYPES.length),fateTimer=0;
+function paintFate(){
+ const t=TYPES[fateIdx],card=$('#fateCard');
+ card.style.setProperty('--tc',t.color);card.dataset.open=t.key;
+ $('#fateInner').innerHTML=`<span class="fate-emoji">${t.emoji}</span>
+  <span class="fate-jp jp">${t.jp}</span><span class="fate-name">${t.ru}</span>
+  <span class="fate-fam">${FAM[t.fam].label}</span>
+  <span class="fate-rar" style="color:${RAR[t.rar].color}">${RAR[t.rar].stars} ${RAR[t.rar].label}</span>`;
+}
+function tickFate(){
+ if(document.hidden||modalKey)return;
+ const card=$('#fateCard');card.classList.add('flip');
+ setTimeout(()=>{fateIdx=(fateIdx+1)%TYPES.length;paintFate();},RM?0:230);
+ setTimeout(()=>card.classList.remove('flip'),RM?10:500);
+}
+function buildMarquee(){
+ const items=TYPES.map(t=>`<button class="mq-item" data-open="${t.key}" style="color:${t.color}">${t.ru}<span class="mq-heart">♥</span></button>`).join('');
+ $('#mqTrack').innerHTML=items+items;
+}
+
+/* ================= ПРОЧЕЕ: счётчики, скролл-спай, прошлый тип ================= */
+function animateCounters(){
+ $$('[data-count]').forEach(el=>{
+  const target=+el.dataset.count,t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+   if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+ });
+}
+function updateLastChip(){
+ const chip=$('#lastChip');
+ if(stats.last&&T[stats.last]){
+  const t=T[stats.last];chip.hidden=false;
+  chip.innerHTML=`🕰 Прошлый диагноз: <b style="color:${t.color}">${t.emoji} ${t.ru}</b> · пройдено ${stats.runs} раз(а)`;
+  chip.dataset.open=t.key;
+ }else chip.hidden=true;
+}
+const spy=new IntersectionObserver(es=>{
+ es.forEach(en=>{if(en.isIntersecting){
+  $$('.nl').forEach(a=>a.classList.toggle('active',a.dataset.sec===en.target.id));}});
+},{rootMargin:'-40% 0px -55% 0px'});
+['test','collection','encyclopedia'].forEach(id=>spy.observe(document.getElementById(id)));
+
+/* ================= СТАРТ ================= */
+sizeFx();initPetals();raf=requestAnimationFrame(loop);
+updateSndBtn();setMode('full');renderCollection();updateNavCol(false);
+renderFamChips();renderEncyclopedia();buildMarquee();paintFate();updateLastChip();animateCounters();
+fateTimer=setInterval(tickFate,2600);
+</script>
+</body>
+</html>
